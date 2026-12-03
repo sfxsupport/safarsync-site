@@ -1,5 +1,5 @@
 D = "https://safarsync.com"
-DEMO = "https://travel-manager.sfxsupport.com/welcome#demo"
+DEMO = "/book-demo/"
 rows = [("Take a booking", "Read the enquiry, ask what is missing (pickup, drop, date, car, phone), check which cars are free, quote, note it in a register or Excel.", "8 to 12", "10", "One form: pick the passenger, set the trip, car and advance. The rate appears when you choose the car type. One save creates the booking, its duty slip and the receipt (10 steps in the guide).", "2"),
         ("Give a car and driver", "Check Excel or the register for a free car and driver, call the driver, confirm, tell the passenger.", "5 to 8", "6", "Free cars and drivers are shown in green; pick one and the duty goes to the driver's phone (6 steps in the guide).", "1"),
         ("Duty slip", "Write the slip, hand it to the driver, chase km and toll afterwards, enter them in the register.", "8 to 12", "10", "The slip exists from the booking and the driver's phone adds km, toll and the signature. The office checks the ones in the To check list.", "2"),
@@ -35,7 +35,7 @@ body = f"""
 <li>Put the five job times in the table above in place of ours.</li>
 <li>Or book a demo: we time your own trips on a live copy.</li>
 </ol>
-<div class="cta"><h2>Time your own trips with us</h2><p>A free 20-minute demo on your kind of bookings.</p><a class="btn btn-lg" href="{DEMO}" rel="noopener">Book a free demo</a></div>
+<div class="cta"><h2>Time your own trips with us</h2><p>A free 20-minute demo on your kind of bookings.</p><a class="btn btn-lg" href="{DEMO}">Book a free demo</a></div>
 """
 PAGE = {"path": "/time-saved/", "title": "How We Estimated the Time SafarSync Saves | SafarSync",
         "description": "The assumptions behind our estimate of office minutes per trip, job by job, what it is not, and how to time your own trips.",

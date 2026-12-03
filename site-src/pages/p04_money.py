@@ -1,9 +1,9 @@
 D = "https://safarsync.com"
-DEMO = "https://travel-manager.sfxsupport.com/welcome#demo"
+DEMO = "/book-demo/"
 def fig(src, alt, cap, w, h, cls=""):
     return f'<figure class="{cls}"><img src="{src}" alt="{alt}" width="{w}" height="{h}" loading="lazy"><figcaption>{cap}</figcaption></figure>'
 def faq_html(f): return "<h2>Questions</h2>" + "".join(f"<details><summary>{q}</summary><p>{a}</p></details>" for q, a in f)
-CTA = f'<div class="cta"><h2>See it on your own trips</h2><p>A free 20-minute demo on your kind of bookings. Plans from ₹200 a month, priced by the number of users, no setup fee.</p><a class="btn btn-lg" href="{DEMO}" rel="noopener">Book a free demo</a></div>'
+CTA = f'<div class="cta"><h2>See it on your own trips</h2><p>A free 20-minute demo on your kind of bookings. Plans from ₹200 a month, priced by the number of users, no setup fee.</p><a class="btn btn-lg" href="{DEMO}">Book a free demo</a></div>'
 def money(path, title, desc, h1, answer, sections, faq, name, cat, crumb):
     body = f'<h1>{h1}</h1><div class="answer"><p>{answer}</p></div>' + sections + faq_html(faq) + CTA
     ld = [{"@type": "SoftwareApplication", "@id": D + "/#software", "name": "SafarSync", "applicationCategory": "BusinessApplication", "applicationSubCategory": "Travel agency and taxi fleet management software", "operatingSystem": "Web, Android, iOS", "url": D + "/", "description": "Cloud software for Indian taxi operators and travel agencies: bookings, duty slips, drivers, vehicles, GST invoices, payments and khata.", "publisher": {"@id": D + "/#organization"}},

@@ -58,6 +58,7 @@ def process(html, name):
     html = re.sub(r'(href|src)="([^"]*)"', lambda m: f'{m.group(1)}="{fix_link(m.group(2))}"', html)
     html = re.sub(r'(srcset|data-zoom|data-src)="([^"]*)"', lambda m: f'{m.group(1)}="{fix_link(m.group(2))}"', html)
     if name == 'index': html = time_section(html)
+    html = re.sub(r'href="https://travel-manager\.sfxsupport\.com/welcome#demo"( rel="noopener")?', 'href="/book-demo/"', html)
     html = rebrand_text(html)
     page = newpath(name)
     html = re.sub(r'<link rel="canonical" href="[^"]*">', f'<link rel="canonical" href="{DOMAIN}{page}">', html)

@@ -25,8 +25,8 @@ PAGES = [
 </ul>
 
 <h2>Contact</h2>
-<p>Write to <a href="mailto:founders@sfxsupport.com">founders@sfxsupport.com</a>, or <a href="https://travel-manager.sfxsupport.com/welcome#demo" rel="noopener">book a free demo</a>. A demo is a 20-minute call on your own kind of trips.</p>
-<div class="cta"><h2>See it on your own trips</h2><p>A 20-minute call. We suggest the right plan for your fleet.</p><a class="btn btn-lg" href="https://travel-manager.sfxsupport.com/welcome#demo" rel="noopener">Book a free demo</a></div>
+<p>Write to <a href="mailto:founders@sfxsupport.com">founders@sfxsupport.com</a>, or <a href="/book-demo/">book a free demo</a>. A demo is a 20-minute call on your own kind of trips.</p>
+<div class="cta"><h2>See it on your own trips</h2><p>A 20-minute call. We suggest the right plan for your fleet.</p><a class="btn btn-lg" href="/book-demo/">Book a free demo</a></div>
 """
 },
 {

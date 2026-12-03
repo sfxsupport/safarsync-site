@@ -53,7 +53,7 @@ Q_BODY = """
 <div class="callout"><p>Tax depends on how you are registered and the service you supply. Set the tax percentage from the current rule on the <a href="https://www.gst.gov.in/" rel="noopener">official GST portal</a> or from your accountant. Leave it at 0 to show no tax line.</p></div>
 <h2>How to write a good quote</h2>
 <p>Read the <a href="/guides/travel-quote-template/">travel quote template guide</a> for what every quote should say, and how to avoid price arguments about toll, parking and extra km.</p>
-<div class="cta"><h2>Turn quotes into bookings in one tap</h2><p>In SafarSync a quote becomes a booking, a duty slip and a receipt, and the invoice follows from the trip.</p><a class="btn btn-lg" href="https://travel-manager.sfxsupport.com/welcome#demo" rel="noopener">Book a free demo</a></div>
+<div class="cta"><h2>Turn quotes into bookings in one tap</h2><p>In SafarSync a quote becomes a booking, a duty slip and a receipt, and the invoice follows from the trip.</p><a class="btn btn-lg" href="/book-demo/">Book a free demo</a></div>
 """
 D_BODY = """
 <h1>Printable duty slip</h1>

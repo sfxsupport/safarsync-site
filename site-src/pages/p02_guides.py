@@ -10,7 +10,7 @@ def art(path, title, desc, headline, body, faq=None, date="2026-12-04"):
     return {"path": path, "title": title, "description": desc, "author": AU, "og_type": "article",
             "crumbs": [("Home", "/"), ("Guides", "/guides/")], "crumb_name": headline, "ld": ld, "lastmod": date, "body": body}
 
-CTA = '<div class="cta"><h2>Want this handled for you?</h2><p>SafarSync does this inside your bookings, duty slips and khata. See it on your own trips in a free 20-minute demo.</p><a class="btn btn-lg" href="https://travel-manager.sfxsupport.com/welcome#demo" rel="noopener">Book a free demo</a></div>'
+CTA = '<div class="cta"><h2>Want this handled for you?</h2><p>SafarSync does this inside your bookings, duty slips and khata. See it on your own trips in a free 20-minute demo.</p><a class="btn btn-lg" href="/book-demo/">Book a free demo</a></div>'
 def faq_html(f): return "<h2>Questions</h2>" + "".join(f"<details><summary>{q}</summary><p>{a}</p></details>" for q, a in f)
 
 F1 = [("Is a duty slip the same as a trip sheet?", "In most Indian taxi and tour offices the two names mean the same thing: the record of one duty that the customer signs. Some offices use trip sheet for the sheet the driver keeps and duty slip for the copy attached to the bill."),
