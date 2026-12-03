@@ -56,13 +56,15 @@ NAV_ADD = {
     '<li><a href="/features/#money" class="hover:text-ink">GST, khata & reports</a></li></ul>':
     '<li><a href="/features/#money" class="hover:text-ink">GST, khata & reports</a></li>' + "".join(f'<li><a href="{u}" class="hover:text-ink">{n}</a></li>' for u, n in MONEY) + '</ul>',
     '<a href="/help/" class="rounded-full px-3 py-1.5 transition text-ink-mute hover:text-ink">Help</a></nav>':
+    '<a href="/growth/" class="rounded-full px-3 py-1.5 transition text-ink-mute hover:text-ink">Growth</a>'
     '<a href="/guides/" class="rounded-full px-3 py-1.5 transition text-ink-mute hover:text-ink">Guides</a>'
     '<a href="/help/" class="rounded-full px-3 py-1.5 transition text-ink-mute hover:text-ink">Help</a></nav>',
     '<a href="/help/" class="block rounded-xl px-3 py-2.5 text-[15px] font-medium text-ink-2 hover:bg-ink-soft">Help</a>':
+    '<a href="/growth/" class="block rounded-xl px-3 py-2.5 text-[15px] font-medium text-ink-2 hover:bg-ink-soft">Growth</a>'
     '<a href="/guides/" class="block rounded-xl px-3 py-2.5 text-[15px] font-medium text-ink-2 hover:bg-ink-soft">Guides</a>'
     '<a href="/help/" class="block rounded-xl px-3 py-2.5 text-[15px] font-medium text-ink-2 hover:bg-ink-soft">Help</a>',
     '<li><a href="/#faq" class="hover:text-ink">Questions</a></li>':
-    '<li><a href="/#faq" class="hover:text-ink">Questions</a></li><li><a href="/guides/" class="hover:text-ink">Guides</a></li>'
+    '<li><a href="/#faq" class="hover:text-ink">Questions</a></li><li><a href="/growth/" class="hover:text-ink">Growth</a></li><li><a href="/guides/" class="hover:text-ink">Guides</a></li>'
     '<li><a href="/tools/travel-quote-generator/" class="hover:text-ink">Free quote tool</a></li>'
     '<li><a href="/about/" class="hover:text-ink">About</a></li><li><a href="/privacy/" class="hover:text-ink">Privacy</a></li>',
     '<span>© 2026 <a href="https://sfxsupport.com/" class="hover:text-ink">SFX Support</a>. All rights reserved.</span>':
