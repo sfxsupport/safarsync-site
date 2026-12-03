@@ -28,9 +28,36 @@ def rebrand_text(s):
     s = s.replace("SFX Help", "SafarSync Help").replace("| SFX", "| SafarSync")
     return s
 
+
+JOBS = [("Take a booking", "Read the enquiry, ask what is missing, check cars, note it in Excel", 10, 2),
+        ("Give a car and driver", "Check who is free, call the driver, tell the passenger", 6, 1),
+        ("Duty slip", "Write the slip, chase km and toll, enter it later", 10, 2),
+        ("GST invoice", "Add up km, toll and tax, take off the advance, make the PDF", 15, 2),
+        ("Payment and khata", "Find the bills, tick them off, work out the balance", 6, 1)]
+
+def time_section(html):
+    """Replace the old '51 minutes -> 5' claim (no basis on file) with our stated estimate and link to the method page."""
+    before, after = sum(j[2] for j in JOBS), sum(j[3] for j in JOBS)
+    rows = ""
+    for i, (n, d, b, a) in enumerate(JOBS):
+        bt = " border-t border-ink-line" if i else ""
+        rows += (f'<div class="flex items-center gap-4 px-5 py-4{bt}"><div class="min-w-0 flex-1"><p class="font-semibold">{n}</p><p class="truncate text-[13.5px] text-ink-mute">{d}</p></div>'
+                 f'<div class="flex flex-none items-center gap-2.5 text-[14px] num"><span class="text-ink-mute line-through decoration-rose-400/70">{b} min</span>'
+                 f'<span class="w-[74px] rounded-full bg-emerald-50 py-1 text-center font-semibold text-emerald-700 ring-1 ring-emerald-100">{a} min</span></div></div>')
+    pat = re.compile(r'<div class="reveal mt-10 overflow-hidden rounded-2xl ring-1 ring-ink-line">.*?(?=\n\s*<p class="mt-4 text-\[12.5px\] text-ink-mute">Our estimate)', re.S)
+    assert pat.search(html), "time table not found"
+    html = pat.sub(lambda m: '<div class="reveal mt-10 overflow-hidden rounded-2xl ring-1 ring-ink-line">' + rows + '</div>', html, count=1)
+    html = html.replace("51 minutes per trip.<br>Now about 5.", f"About {before} minutes per trip.<br>Now about {after}.")
+    html = re.sub(r"The five jobs every office does for every trip, before and after [A-Za-z ]+\.", "The five jobs every office does for every trip: today, and with SafarSync. Office minutes per trip.", html)
+    html = html.replace("Our estimate for a small office. We measure your own numbers with you on the demo.",
+        'Our estimate for a small office, not a measurement. <a href="/time-saved/" class="underline">How we estimated it</a>. On the demo we time your own trips.')
+    html = html.replace("(t*(51-5)+450+d*10)", f"(t*({before}-{after})+450+d*10)")
+    return html
+
 def process(html, name):
     html = re.sub(r'(href|src)="([^"]*)"', lambda m: f'{m.group(1)}="{fix_link(m.group(2))}"', html)
     html = re.sub(r'(srcset|data-zoom|data-src)="([^"]*)"', lambda m: f'{m.group(1)}="{fix_link(m.group(2))}"', html)
+    if name == 'index': html = time_section(html)
     html = rebrand_text(html)
     page = newpath(name)
     html = re.sub(r'<link rel="canonical" href="[^"]*">', f'<link rel="canonical" href="{DOMAIN}{page}">', html)
