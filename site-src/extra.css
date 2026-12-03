@@ -44,3 +44,16 @@
 .art figure{margin:1.75rem 0 0}.art figure img{width:100%;height:auto;border-radius:12px;border:1px solid #e7e8ee;box-shadow:0 12px 30px -18px rgba(15,18,34,.25)}
 .art figure.phone img{max-width:260px;margin:0 auto;display:block}
 .art figcaption{margin-top:.5rem;font-size:13.5px;color:#6b7085;text-align:center}
+
+/* contact CTAs: header, mobile bar, in-page */
+.hc{display:none;align-items:center;gap:.4rem;height:2.5rem;padding:0 .75rem;border-radius:999px;font-size:14.5px;font-weight:600;text-decoration:none;border:1px solid #cfd3e3;color:#0f1222;background:#fff;white-space:nowrap}
+.hc .t{display:none}.hc.wa{background:#0b7a3b;border-color:#0b7a3b;color:#fff}
+@media(min-width:768px){.hc{display:inline-flex}}@media(min-width:1280px){.hc .t{display:inline}}
+.mb{display:flex;gap:.5rem}.mb a{flex:1;display:inline-flex;align-items:center;justify-content:center;gap:.4rem;height:2.9rem;border-radius:999px;font-size:15px;font-weight:600;text-decoration:none}
+.mb-wa{background:#0b7a3b;color:#fff}.mb-call{background:#fff;color:#0f1222;border:1px solid #cfd3e3}.mb-demo{background:#0f1222;color:#fff}
+.cta-contact{margin-top:1rem!important;font-size:15.5px!important}.cta .cta-contact,.cta .cta-contact a{color:#fff!important}
+.art .cta .cta-contact a{text-decoration:underline}
+header nav a{white-space:nowrap;padding-left:.6rem!important;padding-right:.6rem!important}
+header .ml-auto>a[href*="travel-manager"]{white-space:nowrap}
+@media(max-width:1279px){header .ml-auto>a[href*="travel-manager"]{display:none!important}}
+@media(max-width:767px){.hc.call{display:inline-flex;width:2.5rem;padding:0;justify-content:center}}

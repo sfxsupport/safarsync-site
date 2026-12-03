@@ -13,11 +13,24 @@ TODAY = "2026-12-04"  # launch date; lastmod only changes when a page really cha
 AUTHOR = "Abhay Nama"
 LOGO = DOMAIN + "/img/travel-manager-logo.png"
 OG = DOMAIN + "/img/app/dashboard.png"
+WA_NUM, CALL_NUM = "919414849173", "917611896026"
+WA_SHOW, CALL_SHOW = "+91-9414849173", "+91-7611896026"
+WA = "https://wa.me/%s?text=Hi%%20SafarSync%%2C%%20I%%20would%%20like%%20to%%20know%%20more." % WA_NUM
+TEL = "tel:+" + CALL_NUM
+ICON_WA = '<svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 1.9c.1.2.1.4 0 .5l-.4.6c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.1 1 2 1.3 2.3 1.4.3.1.4.1.6-.1l.8-1c.2-.2.4-.2.6-.1l1.8.9c.3.1.4.2.5.3.1.2.1.8-.1 1.4z"/></svg>'
+ICON_CALL = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>'
+HEAD_CTA = ('<a href="%s" class="hc wa" data-ct="whatsapp" aria-label="Chat on WhatsApp %s" rel="noopener">%s<span class="t">WhatsApp</span></a>'
+            '<a href="%s" class="hc call" data-ct="call" aria-label="Call %s">%s<span class="t">Call</span></a>') % (WA, WA_SHOW, ICON_WA, TEL, CALL_SHOW, ICON_CALL)
+MBAR_CTA = ('<div class="mb"><a href="%s" class="mb-wa" data-ct="whatsapp" rel="noopener">%s WhatsApp</a><a href="%s" class="mb-call" data-ct="call">%s Call</a>'
+            '<a href="/book-demo/" class="mb-demo">Book demo</a></div>') % (WA, ICON_WA, TEL, ICON_CALL)
+CTA_LINE = ('<p class="cta-contact">Prefer to talk? <a href="%s" data-ct="whatsapp" rel="noopener">WhatsApp %s</a> or <a href="%s" data-ct="call">call %s</a>.</p>') % (WA, WA_SHOW, TEL, CALL_SHOW)
+TRACK_JS = ('<script>document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[data-ct]");if(!a||typeof gtag!=="function")return;'
+            'gtag("event","contact_click",{method:a.getAttribute("data-ct"),page_path:location.pathname});});</script>')
 
 
 def org_node():
     return {"@type": "Organization", "@id": DOMAIN + "/#organization", "name": "SafarSync", "url": DOMAIN + "/",
-            "logo": {"@type": "ImageObject", "url": LOGO}, "email": CFG["contact_email"],
+            "logo": {"@type": "ImageObject", "url": LOGO}, "email": CFG["contact_email"], "contactPoint": [{"@type": "ContactPoint", "telephone": "+" + CALL_NUM[:2] + "-" + CALL_NUM[2:], "contactType": "sales", "areaServed": "IN", "availableLanguage": ["en", "hi"]}],
             "parentOrganization": {"@type": "Organization", "name": "SFX Support", "url": "https://sfxsupport.com/"},
             "founder": {"@type": "Person", "name": AUTHOR, "url": "https://sfxsupport.com/about/"},
             "areaServed": {"@type": "Country", "name": "India"}}
@@ -76,9 +89,15 @@ def shared(html, extra_head=""):
     for a, b in NAV_ADD.items():
         html = html.replace(a, b)
     html = fix_ld(html)
+    if "hc wa" not in html:
+        html = html.replace('<a href="/book-demo/" class="btn-dark hidden h-10 px-4 text-[14.5px] md:inline-flex">Book a free demo</a>', HEAD_CTA + '<a href="/book-demo/" class="btn-dark hidden h-10 px-4 text-[14.5px] md:inline-flex">Book a free demo</a>', 1)
+        html = html.replace('<a href="/book-demo/" class="btn-dark w-full">Book a free demo</a></div>', MBAR_CTA + '</div>', 1)
+        html = html.replace('<li><a href="/about/" class="hover:text-ink">About</a></li>', '<li><a href="%s" class="hover:text-ink" data-ct="whatsapp" rel="noopener">WhatsApp %s</a></li><li><a href="%s" class="hover:text-ink" data-ct="call">Call %s</a></li><li><a href="/about/" class="hover:text-ink">About</a></li>' % (WA, WA_SHOW, TEL, CALL_SHOW), 1)
+    if "cta-contact" not in html:
+        html = re.sub(r'(<div class="cta">(?:(?!</div>).)*?)(</div>)', lambda m: m.group(1) + CTA_LINE + m.group(2), html, flags=re.S)
     if "/extra.css" not in html:
         html = html.replace('<link rel="stylesheet" href="/site.css">', '<link rel="stylesheet" href="/site.css"><link rel="stylesheet" href="/extra.css">')
-    add = ga_snippet() + extra_head
+    add = ga_snippet() + TRACK_JS + extra_head
     if add and "googletagmanager" not in html:
         html = html.replace("</head>", add + "</head>", 1)
     return html
@@ -121,13 +140,14 @@ def page_html(p, body_open, foot):
 <meta property="og:image" content="{og_img}"><meta property="og:image:alt" content="SafarSync dashboard for bookings, vehicles, invoices and payments">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{e(title)}"><meta name="twitter:description" content="{e(desc)}"><meta name="twitter:image" content="{og_img}">
 <script type="application/ld+json" data-sfx-seo>{graph}</script>
-{ga_snippet()}</head>
+{ga_snippet()}{TRACK_JS}</head>
 '''
     crumb_html = ""
     if crumbs:
         crumb_html = '<p class="crumbs">' + " / ".join(f'<a href="{u}">{n}</a>' for n, u in crumbs) + f" / {p.get('crumb_name', title)}</p>"
     main = f'<main id="main" class="pb-20 md:pb-0"><article class="art">{crumb_html}{p["body"]}</article></main>\n'
     html = head + body_open + main + foot + (p.get("script", "")) + "</body></html>\n"
+    html = re.sub(r'(<div class="cta">(?:(?!</div>).)*?)(</div>)', lambda m: m.group(1) + CTA_LINE + m.group(2), html, flags=re.S) if "cta-contact" not in html else html
     return html
 
 
