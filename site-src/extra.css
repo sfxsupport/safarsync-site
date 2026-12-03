@@ -1,0 +1,46 @@
+/* SafarSync: styles for article / tool pages (the main Tailwind file only has classes used by the first 16 pages). */
+.art{max-width:46rem;margin:0 auto;padding:3rem 1.5rem 5rem}
+.art .crumbs{font-size:13.5px;color:#6b7085;margin-bottom:1.25rem}
+.art .crumbs a{color:#6b7085;text-decoration:none}.art .crumbs a:hover{color:#0f1222}
+.art h1{font-size:clamp(32px,5vw,46px);line-height:1.08;font-weight:600;letter-spacing:-.03em;color:#0f1222;text-wrap:balance}
+.art .byline{margin-top:1rem;font-size:14px;color:#6b7085}
+.art h2{font-size:clamp(24px,3.4vw,30px);line-height:1.2;font-weight:600;letter-spacing:-.02em;margin-top:2.75rem;color:#0f1222;scroll-margin-top:5rem;text-wrap:balance}
+.art h3{font-size:19px;font-weight:600;margin-top:1.75rem;color:#0f1222}
+.art p,.art li{font-size:17px;line-height:1.72;color:#3a3f55}
+.art p{margin-top:1rem}
+.art ul,.art ol{margin-top:1rem;padding-left:1.35rem}.art ul{list-style:disc}.art ol{list-style:decimal}.art li{margin-top:.4rem}
+.art a{color:#1f55d6;text-decoration:underline;text-underline-offset:3px}.art a:hover{color:#1a45ad}
+.art strong{color:#0f1222;font-weight:600}
+.art code{background:#f6f7fa;border:1px solid #e7e8ee;border-radius:6px;padding:.05em .35em;font-size:.92em}
+.art .answer{margin-top:1.5rem;border-left:4px solid #2f6bf0;background:#eef4ff;border-radius:0 12px 12px 0;padding:1rem 1.25rem}
+.art .answer p{margin:0;color:#1b346c;font-size:17.5px}
+.art .callout{margin-top:1.5rem;border:1px solid #e7e8ee;background:#f6f7fa;border-radius:12px;padding:1rem 1.25rem}
+.art .callout p{margin:0;font-size:15.5px}
+.art table{width:100%;margin-top:1.25rem;border-collapse:collapse;font-size:15.5px}
+.art th,.art td{border:1px solid #e7e8ee;padding:.6rem .8rem;text-align:left;vertical-align:top;color:#3a3f55}
+.art th{background:#f6f7fa;color:#0f1222;font-weight:600}
+.art .tblwrap{overflow-x:auto}
+.art details{border:1px solid #e7e8ee;border-radius:12px;padding:.85rem 1.1rem;margin-top:.75rem}
+.art details summary{cursor:pointer;font-weight:600;color:#0f1222;font-size:17px;list-style:none}
+.art details[open] summary{margin-bottom:.4rem}
+.art .cta{margin-top:3rem;border-radius:18px;background:#0f1222;padding:1.75rem;color:#fff}
+.art .cta h2{margin:0;color:#fff;font-size:24px}.art .cta p{color:#cfd3e3}
+.art .cta a.btn{margin-top:1rem;background:#fff;color:#0f1222;text-decoration:none;display:inline-flex}
+.art .cards{display:grid;gap:1rem;margin-top:1.5rem}
+@media(min-width:640px){.art .cards{grid-template-columns:1fr 1fr}}
+.art .cards a{display:block;border:1px solid #e7e8ee;border-radius:14px;padding:1.1rem 1.2rem;text-decoration:none;color:#0f1222;transition:box-shadow .2s,transform .2s}
+.art .cards a:hover{box-shadow:0 16px 36px -20px rgba(15,18,34,.3);transform:translateY(-2px)}
+.art .cards b{display:block;font-size:17px}.art .cards span{display:block;margin-top:.3rem;font-size:14.5px;color:#6b7085;line-height:1.5}
+/* tools */
+.tool{margin-top:1.5rem;border:1px solid #e7e8ee;border-radius:16px;padding:1.25rem;background:#fff}
+.tool label{display:block;font-size:13.5px;font-weight:600;color:#3a3f55;margin-top:.9rem}
+.tool input,.tool select,.tool textarea{width:100%;margin-top:.3rem;border:1px solid #cfd3e3;border-radius:10px;padding:.6rem .75rem;font-size:16px;font-family:inherit;color:#0f1222;background:#fff}
+.tool .row{display:grid;gap:.75rem}@media(min-width:560px){.tool .row{grid-template-columns:1fr 1fr}}
+.tool .out{white-space:pre-wrap;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:14.5px;line-height:1.55;background:#f6f7fa;border:1px solid #e7e8ee;border-radius:12px;padding:1rem;margin-top:1rem;color:#0f1222}
+.tool .btns{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1rem}
+.tool button{cursor:pointer;border:0;border-radius:999px;padding:.65rem 1.1rem;font-size:15px;font-weight:600;background:#0f1222;color:#fff}
+.tool button.alt{background:#fff;color:#0f1222;border:1px solid #cfd3e3}
+@media print{header,footer,.mbar,.tool .btns,.noprint{display:none!important}.art{padding:0}.tool{border:0;padding:0}}
+.art figure{margin:1.75rem 0 0}.art figure img{width:100%;height:auto;border-radius:12px;border:1px solid #e7e8ee;box-shadow:0 12px 30px -18px rgba(15,18,34,.25)}
+.art figure.phone img{max-width:260px;margin:0 auto;display:block}
+.art figcaption{margin-top:.5rem;font-size:13.5px;color:#6b7085;text-align:center}

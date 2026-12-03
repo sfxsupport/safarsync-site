@@ -1,0 +1,5 @@
+# SafarSync: everything public may be crawled, including AI search crawlers (we want to be found and cited).
+User-agent: *
+Allow: /
+
+Sitemap: https://safarsync.com/sitemap.xml
