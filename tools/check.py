@@ -25,6 +25,12 @@ for f in glob.glob(OUT + "/**/*.html", recursive=True):
     if not c or not c.group(1).startswith("https://safarsync.com/"): bad.append(f"{rel}: canonical {c.group(1) if c else None}")
     if re.search(r"SFX Travel Manager|sfxsupport\.com/travel-manager/", h): bad.append(f"{rel}: old brand/url left")
     if "/extra.css" not in h: bad.append(f"{rel}: no extra.css")
+# asset paths inside inline JS/JSON ("i":"/img/x.png"): must be absolute and exist (a relative one 404s on nested pages like /demo/)
+for f in glob.glob(OUT + "/**/*.html", recursive=True):
+    rel = os.path.relpath(f, OUT); h = open(f, encoding="utf-8").read()
+    for v in set(re.findall(r'["\']((?:/)?(?:img|assets|js)/[A-Za-z0-9_./%-]+\.(?:png|jpg|jpeg|webp|svg|gif|ico))["\']', h)):
+        if not v.startswith("/"): bad.append(f"{rel}: relative asset path {v} (use /{v})")
+        elif not os.path.isfile(os.path.join(OUT, v.lstrip("/"))): bad.append(f"{rel}: asset missing {v}")
 print(f"{n} pages checked, {len(bad)} problems")
 for b in bad[:60]: print(" ", b)
 sys.exit(1 if bad else 0)
