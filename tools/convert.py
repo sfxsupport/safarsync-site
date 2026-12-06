@@ -64,6 +64,7 @@ def process(html, name):
     html = re.sub(r'<link rel="canonical" href="[^"]*">', f'<link rel="canonical" href="{DOMAIN}{page}">', html)
     html = re.sub(r'(<meta property="og:url" content=")[^"]*', rf'\g<1>{DOMAIN}{page}', html)
     html = html.replace("https://sfxsupport.com/travel-manager/", DOMAIN + "/")
+    html = html.replace('"i":"img/', '"i":"/img/')  # demo slides: absolute paths, the page lives at /demo/
     html = re.sub(r'https://sfxsupport.com/assets/images/FinalLogo.png', DOMAIN + "/img/travel-manager-logo.png", html)
     html = re.sub(r'<span class="whitespace-nowrap">SFX<span class="hidden text-ink-mute sm:inline"> Travel Manager</span></span>', '<span class="whitespace-nowrap">Safar<span class="text-brand-600">Sync</span></span>', html)
     html = re.sub(r'\bSFX\b(?! Support)', 'SafarSync', html)
