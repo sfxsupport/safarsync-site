@@ -4,7 +4,9 @@ SCRIPT = r"""
 (function(){
  var f=document.getElementById('demo-form'), st=document.getElementById('demo-status'), btn=document.getElementById('demo-btn');
  if(!f) return;
- var q=new URLSearchParams(location.search);
+ f.hidden=false;
+ var q=new URLSearchParams(location.search),A={};try{A=JSON.parse(sessionStorage.getItem('ss_attr')||'{}')}catch(x){}
+ var gq=function(n){return q.get(n)||A[n]||''};
  f.addEventListener('submit',function(e){
   e.preventDefault();
   var g=function(n){return (f.elements[n].value||'').trim()};
@@ -17,8 +19,8 @@ SCRIPT = r"""
   var msg=[]; if(g('business')) msg.push('Business: '+g('business')); if(g('fleet')) msg.push('Size: '+g('fleet')); if(g('note')) msg.push(g('note'));
   fetch('https://leads.sfxsupport.com/api/leads',{method:'POST',mode:'cors',headers:{'Content-Type':'text/plain;charset=UTF-8'},
    body:JSON.stringify({product:'travel_manager',form:'safarsync_demo',topic:'Free demo',name:name,phone:phone,email:email,company:g('company'),city:g('city'),
-    message:msg.join('\n'),website:g('website'),utmSource:q.get('utm_source')||'',utmMedium:q.get('utm_medium')||'',utmCampaign:q.get('utm_campaign')||'',
-    utmTerm:q.get('utm_term')||'',utmContent:q.get('utm_content')||'',gclid:q.get('gclid')||'',referrer:document.referrer||'',pagePath:location.pathname})})
+    message:msg.join('\n'),website:g('website'),utmSource:gq('utm_source'),utmMedium:gq('utm_medium'),utmCampaign:gq('utm_campaign'),
+    utmTerm:gq('utm_term'),utmContent:gq('utm_content'),gclid:gq('gclid'),referrer:document.referrer||'',pagePath:location.pathname})})
   .then(function(r){return r.json().catch(function(){return {}}).then(function(j){if(!r.ok) throw new Error(j.error||'x')})})
   .then(function(){ if(typeof gtag==='function') gtag('event','generate_lead',{form:'safarsync_demo'});
     f.style.display='none'; document.getElementById('demo-done').style.display='block'; })
@@ -30,7 +32,8 @@ BODY = """
 <h1>Book a free demo</h1>
 <div class="answer"><p>Tell us where to reach you on WhatsApp. We call or message back, usually within one working day, and show SafarSync on your own kind of trips in about 20 minutes. No card, no setup fee. Plans start from ₹200 a month, priced by the number of users.</p></div>
 <div class="tool">
-<form id="demo-form" novalidate>
+<noscript><p>This form needs JavaScript. Please call +91-7611896026 or WhatsApp +91-9414849173 instead.</p></noscript>
+<form id="demo-form" novalidate hidden>
 <div class="row"><div><label for="name">Your name</label><input id="name" name="name" autocomplete="name" required></div>
 <div><label for="phone">WhatsApp number</label><input id="phone" name="phone" type="tel" autocomplete="tel" placeholder="98290 12345" required></div></div>
 <div class="row"><div><label for="company">Company (optional)</label><input id="company" name="company" autocomplete="organization"></div>

@@ -25,7 +25,11 @@ MBAR_CTA = ('<div class="mb"><a href="%s" class="mb-wa" data-ct="whatsapp" rel="
             '<a href="/book-demo/" class="mb-demo">Book demo</a></div>') % (WA, ICON_WA, TEL, ICON_CALL)
 CTA_LINE = ('<p class="cta-contact">Prefer to talk? <a href="%s" data-ct="whatsapp" rel="noopener">WhatsApp %s</a> or <a href="%s" data-ct="call">call %s</a>.</p>') % (WA, WA_SHOW, TEL, CALL_SHOW)
 TRACK_JS = ('<script>document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[data-ct]");if(!a||typeof gtag!=="function")return;'
-            'gtag("event","contact_click",{method:a.getAttribute("data-ct"),page_path:location.pathname});});</script>')
+            'gtag("event","contact_click",{method:a.getAttribute("data-ct"),page_path:location.pathname});});'
+            # keep campaign ids for the session, so they survive the click from a landing page to /book-demo/
+            '(function(){try{var p=new URLSearchParams(location.search),o=JSON.parse(sessionStorage.getItem("ss_attr")||"{}"),c=0;'
+            '["utm_source","utm_medium","utm_campaign","utm_term","utm_content","gclid"].forEach(function(n){var v=p.get(n);if(v){o[n]=v.slice(0,150);c=1}});'
+            'if(c)sessionStorage.setItem("ss_attr",JSON.stringify(o))}catch(e){}})();</script>')
 
 
 def org_node():

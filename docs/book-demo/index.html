@@ -11,7 +11,7 @@
 <meta property="og:image" content="https://safarsync.com/img/app/dashboard.png"><meta property="og:image:alt" content="SafarSync dashboard for bookings, vehicles, invoices and payments">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Book a Free SafarSync Demo | Taxi and Travel Software"><meta name="twitter:description" content="Book a free 20-minute SafarSync demo on your own kind of trips. Tell us your WhatsApp number and we reply, usually within one working day."><meta name="twitter:image" content="https://safarsync.com/img/app/dashboard.png">
 <script type="application/ld+json" data-sfx-seo>{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://safarsync.com/#organization","name":"SafarSync","url":"https://safarsync.com/","logo":{"@type":"ImageObject","url":"https://safarsync.com/img/travel-manager-logo.png"},"email":"founders@sfxsupport.com","contactPoint":[{"@type":"ContactPoint","telephone":"+91-7611896026","contactType":"sales","areaServed":"IN","availableLanguage":["en","hi"]}],"parentOrganization":{"@type":"Organization","name":"SFX Support","url":"https://sfxsupport.com/"},"founder":{"@type":"Person","name":"Abhay Nama","url":"https://sfxsupport.com/about/"},"areaServed":{"@type":"Country","name":"India"}},{"@type":"WebSite","@id":"https://safarsync.com/#website","url":"https://safarsync.com/","name":"SafarSync","publisher":{"@id":"https://safarsync.com/#organization"},"inLanguage":"en-IN"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://safarsync.com/"},{"@type":"ListItem","position":2,"name":"Book a free demo","item":"https://safarsync.com/book-demo/"}]}]}</script>
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-FFFXM61EK3"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","G-FFFXM61EK3",{anonymize_ip:true});</script><script>document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[data-ct]");if(!a||typeof gtag!=="function")return;gtag("event","contact_click",{method:a.getAttribute("data-ct"),page_path:location.pathname});});</script></head>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-FFFXM61EK3"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","G-FFFXM61EK3",{anonymize_ip:true});</script><script>document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[data-ct]");if(!a||typeof gtag!=="function")return;gtag("event","contact_click",{method:a.getAttribute("data-ct"),page_path:location.pathname});});(function(){try{var p=new URLSearchParams(location.search),o=JSON.parse(sessionStorage.getItem("ss_attr")||"{}"),c=0;["utm_source","utm_medium","utm_campaign","utm_term","utm_content","gclid"].forEach(function(n){var v=p.get(n);if(v){o[n]=v.slice(0,150);c=1}});if(c)sessionStorage.setItem("ss_attr",JSON.stringify(o))}catch(e){}})();</script></head>
 <body>
 <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-full focus:bg-ink focus:px-4 focus:py-2 focus:text-white">Skip to content</a>
 <header id="top" class="sticky top-0 z-40 border-b border-transparent bg-white/75 backdrop-blur-xl transition-[border-color] duration-300">
@@ -30,7 +30,8 @@
 <h1>Book a free demo</h1>
 <div class="answer"><p>Tell us where to reach you on WhatsApp. We call or message back, usually within one working day, and show SafarSync on your own kind of trips in about 20 minutes. No card, no setup fee. Plans start from ₹200 a month, priced by the number of users.</p></div>
 <div class="tool">
-<form id="demo-form" novalidate>
+<noscript><p>This form needs JavaScript. Please call +91-7611896026 or WhatsApp +91-9414849173 instead.</p></noscript>
+<form id="demo-form" novalidate hidden>
 <div class="row"><div><label for="name">Your name</label><input id="name" name="name" autocomplete="name" required></div>
 <div><label for="phone">WhatsApp number</label><input id="phone" name="phone" type="tel" autocomplete="tel" placeholder="98290 12345" required></div></div>
 <div class="row"><div><label for="company">Company (optional)</label><input id="company" name="company" autocomplete="organization"></div>
@@ -64,7 +65,9 @@
 (function(){
  var f=document.getElementById('demo-form'), st=document.getElementById('demo-status'), btn=document.getElementById('demo-btn');
  if(!f) return;
- var q=new URLSearchParams(location.search);
+ f.hidden=false;
+ var q=new URLSearchParams(location.search),A={};try{A=JSON.parse(sessionStorage.getItem('ss_attr')||'{}')}catch(x){}
+ var gq=function(n){return q.get(n)||A[n]||''};
  f.addEventListener('submit',function(e){
   e.preventDefault();
   var g=function(n){return (f.elements[n].value||'').trim()};
@@ -77,8 +80,8 @@
   var msg=[]; if(g('business')) msg.push('Business: '+g('business')); if(g('fleet')) msg.push('Size: '+g('fleet')); if(g('note')) msg.push(g('note'));
   fetch('https://leads.sfxsupport.com/api/leads',{method:'POST',mode:'cors',headers:{'Content-Type':'text/plain;charset=UTF-8'},
    body:JSON.stringify({product:'travel_manager',form:'safarsync_demo',topic:'Free demo',name:name,phone:phone,email:email,company:g('company'),city:g('city'),
-    message:msg.join('\n'),website:g('website'),utmSource:q.get('utm_source')||'',utmMedium:q.get('utm_medium')||'',utmCampaign:q.get('utm_campaign')||'',
-    utmTerm:q.get('utm_term')||'',utmContent:q.get('utm_content')||'',gclid:q.get('gclid')||'',referrer:document.referrer||'',pagePath:location.pathname})})
+    message:msg.join('\n'),website:g('website'),utmSource:gq('utm_source'),utmMedium:gq('utm_medium'),utmCampaign:gq('utm_campaign'),
+    utmTerm:gq('utm_term'),utmContent:gq('utm_content'),gclid:gq('gclid'),referrer:document.referrer||'',pagePath:location.pathname})})
   .then(function(r){return r.json().catch(function(){return {}}).then(function(j){if(!r.ok) throw new Error(j.error||'x')})})
   .then(function(){ if(typeof gtag==='function') gtag('event','generate_lead',{form:'safarsync_demo'});
     f.style.display='none'; document.getElementById('demo-done').style.display='block'; })
