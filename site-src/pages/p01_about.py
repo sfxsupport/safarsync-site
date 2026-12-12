@@ -41,7 +41,7 @@ PAGES = [
 <h2>What we collect on this website</h2>
 <ul>
 <li><strong>Visit statistics.</strong> We use Google Analytics 4 to see which pages are visited, from which country and device type, and how people reach the site. It uses cookies. We ask Google to anonymise IP addresses.</li>
-<li><strong>Enquiries.</strong> If you email us or request a demo, we receive the details you type: usually your name, phone or email, and your company. The demo request form is hosted at travel-manager.sfxsupport.com, which is operated by the same team.</li>
+<li><strong>Enquiries.</strong> If you email us or request a demo, we receive the details you type: usually your name, phone or email, and your company. The demo request form is on safarsync.com/book-demo/, and what you submit is sent to leads.sfxsupport.com, which is run by the same team.</li>
 </ul>
 
 <h2>What we use it for</h2>
