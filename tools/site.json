@@ -1,7 +1,7 @@
 {
  "domain": "https://safarsync.com",
  "ga4": "G-FFFXM61EK3",
- "invoice_app_url": "",
+ "invoice_app_url": "https://app.safarsync.com",
  "app_url": "https://travel-manager.sfxsupport.com",
  "demo_url": "https://travel-manager.sfxsupport.com/welcome#demo",
  "contact_email": "founders@sfxsupport.com"
