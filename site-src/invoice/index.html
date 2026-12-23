@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#ffffff">
+  <title>SafarSync Invoice | Travel &amp; Taxi Billing for ₹49/month</title>
+  <meta name="description" content="Create travel invoices on your phone, add trip expenses, deduct advances and share a branded PDF. Try SafarSync Invoice free for 7 days, then pay ₹49 a month.">
+  <link rel="canonical" href="https://safarsync.com/invoice/">
+  <meta property="og:title" content="SafarSync Invoice · ₹49 a month">
+  <meta property="og:description" content="Turn a taxi or tour booking into a PDF invoice on your phone. Try the interactive sample.">
+  <meta property="og:url" content="https://safarsync.com/invoice/">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://safarsync.com/img/travel-manager-logo.png">
+  <link rel="icon" href="{{logo}}">
+  {{site_style}}
+  <link rel="preload" href="/invoice/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/invoice/invoice.css">
+  <script defer src="/invoice/invoice.js"></script>
+</head>
+<body data-mode="{{mode}}">
+<svg class="sprites" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+ <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+ <symbol id="edit" viewBox="0 0 24 24"><path d="M15 5l4 4M4 20l5-1L21 7c2-2-2-6-4-4L5 15z"/></symbol>
+ <symbol id="file" viewBox="0 0 24 24"><path d="M14 2H5a1 1 0 0 0-1 1v18a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1V8zM14 2v6h6M8 12h8m-8 5h6"/></symbol>
+ <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></symbol>
+ <symbol id="check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+ <symbol id="car" viewBox="0 0 24 24"><path d="m3 10 2-5h14l2 5m-18 0h18l1 3v5H2v-5zm2 8v2m14-2v2M6 14h1m10 0h1M2 9h1m18 0h1"/></symbol>
+ <symbol id="share" viewBox="0 0 24 24"><circle cx="5" cy="12" r="3"/><circle cx="18" cy="5" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8 11 7-5m-7 7 7 5"/></symbol>
+ <symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12m0-12L6 18"/></symbol>
+</svg>
+<a href="#main" class="skip">Skip to content</a>
+<header class="bar">
+  <div class="wrap">
+    <a class="brand" href="#main" aria-label="SafarSync Invoice home"><img alt="" src="{{logo}}" width="38" height="38">SafarSync<span>Invoice</span></a>
+    <nav aria-label="Main"><a href="#sample">Sample invoice</a><a href="#steps">How it works</a><a href="#price">Pricing</a><a href="#faq">FAQs</a></nav>
+    <div class="account">{{account}}<a class="primary small" data-trial href="{{trial}}">{{button}}<svg><use href="#arrow"/></svg></a></div>
+    <details class="menu"><summary aria-label="Menu"><svg viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg></summary><nav aria-label="Mobile"><a href="#sample">Sample invoice</a><a href="#steps">How it works</a><a href="#price">Pricing</a><a href="#faq">FAQs</a><a data-trial href="{{trial}}">{{button}}</a></nav></details>
+  </div>
+</header>
+<main id="main">
+  <section class="hero">
+    <div class="wrap split">
+      <div class="intro">
+        <div class="eyebrow">For taxi operators &amp; travel agencies</div>
+        <h1>Travel invoices,<br><em>ready to share.</em></h1>
+        <p class="lead">Add fares and tolls, deduct advances and share a branded PDF on WhatsApp. All from your phone.</p>
+        <div class="actions">
+          <a href="{{trial}}" class="primary" data-trial>{{trial_label}}<svg><use href="#arrow"/></svg></a>
+          <button type="button" class="secondary" data-edit><svg><use href="#edit"/></svg>Try the sample</button>
+        </div>
+        <p class="terms">7 days free, then <strong>₹49/month</strong> <span>·</span> No card needed</p>
+      </div>
+      <div class="land" aria-hidden="true"></div>
+      <article id="sample" aria-label="Sample invoice">
+        <div class="bill-head">
+          <div class="agency"><svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="13" fill="#e5f1ff"/><circle cx="32" cy="14" r="6" fill="#ffb02e"/><path d="M5 34 19 11l14 23" fill="#0d56b0"/><path d="M13 21l6-10 6 10-6-4z" fill="white"/><path d="M16 34 31 19l12 15" fill="#209f92"/></svg><div><b>Hillside Cabs</b><small>Jaipur, Rajasthan</small></div></div>
+          <div class="reference"><b>Sample invoice</b><small>#HC-1042</small></div>
+        </div>
+        <div class="route"><strong data-output="from">Jaipur</strong><span><svg><use href="#car"/></svg></span><strong data-output="to">Udaipur</strong></div>
+        <div class="customer"><div>Bill to<b data-output="name">Meera Sharma</b></div><div>Trip date<b data-output="date">12 Dec 2026</b></div></div>
+        <dl class="charges">
+          <div><dt>Trip fare</dt><dd data-output="fare">₹6,500</dd></div>
+          <div><dt>Tolls &amp; parking</dt><dd data-output="extras">₹450</dd></div>
+          <div><dt>Advance received</dt><dd data-output="advance">− ₹2,000</dd></div>
+        </dl>
+        <div class="balance" aria-live="polite">Balance due<strong data-output="balance">₹4,950</strong></div>
+        <div class="bill-buttons"><button type="button" data-edit><svg><use href="#edit"/></svg>Edit sample</button><button type="button" id="print"><svg><use href="#download"/></svg>Print / Save PDF</button></div>
+        <p class="print-note">Sample only. This invoice was not issued and has no effect on agency records.</p>
+      </article>
+    </div>
+  </section>
+  <section id="steps" class="wrap section">
+    <h2>From booking to bill in three steps</h2>
+    <div class="steps">
+      <div><svg><use href="#car"/></svg><h3>Add the trip</h3><p>Pick a customer and enter the route, travel date and fare. Add tolls or parking as separate charges.</p></div>
+      <div><svg><use href="#file"/></svg><h3>Review the invoice</h3><p>Choose your layout, add your agency logo and check the remaining balance after any advance.</p></div>
+      <div><svg><use href="#share"/></svg><h3>Share and track</h3><p>Send the PDF or a link on WhatsApp. Record the payment when it arrives and see what’s still due.</p></div>
+    </div>
+  </section>
+  <section class="wrap price" id="price">
+    <div><div class="eyebrow">SafarSync Invoice</div>
+    <h2>₹49 <span>per agency per month</span></h2>
+    <p id="approval">Your 7 free days start when we approve your agency. Renew manually by UPI.</p></div>
+    <a data-trial href="{{trial}}" class="primary">{{trial_label}}<svg><use href="#arrow"/></svg></a>
+  </section>
+  <section id="faq" class="section wrap faq">
+    <h2>Common questions</h2>
+    <details><summary>Can I try a bill before signing up?</summary><p>Yes. Edit the sample above and choose Print / Save PDF. The example stays in this tab and clears when you refresh. Use fictional details for your sample.</p></details>
+    <details><summary>Can I use it on Android?</summary><p>Yes. Sign in to your workspace in Chrome on Android. Choose Install app or Add to Home screen from the browser menu. You’ll need an internet connection to work on invoices.</p></details>
+    <details><summary>How do I renew after the trial?</summary><p>Open Subscription in your workspace, pay ₹49 by UPI and submit the 12-digit bank reference. Once the payment is verified, we add one month of access. Any remaining trial days are kept.</p></details>
+    <details><summary>What happens if I don’t renew?</summary><p>You can still sign in and view saved invoices. Users with download permission can save existing PDFs. Renew to create or edit invoices again.</p></details>
+    <details><summary>Does ₹49 include fleet management?</summary><p>This plan covers invoicing and payment tracking. For driver management, fleet operations and duty slips, <a href="https://safarsync.com/">explore the full SafarSync product</a>.</p></details>
+  </section>
+</main>
+<footer><div class="wrap"><b>SafarSync Invoice</b><a href="https://safarsync.com/">All products</a><a href="https://safarsync.com/privacy/">Privacy</a><a href="mailto:founders@sfxsupport.com">Contact</a></div></footer>
+<dialog aria-labelledby="edit-title">
+  <form id="editor" autocomplete="off">
+    <div class="dialog-top"><h2 id="edit-title">Edit sample invoice</h2><button aria-label="Close" type="button" id="cancel"><svg><use href="#close"/></svg></button></div>
+    <p>Use fictional details. Refreshing clears your changes.</p>
+    <div class="fields">
+      <label>Customer<input required name="name" maxlength="50" value="Meera Sharma"></label>
+      <label>Trip date<input type="date" name="date" required value="2026-12-12"></label>
+      <label>From<input required name="from" maxlength="24" value="Jaipur"></label>
+      <label>To<input required name="to" maxlength="24" value="Udaipur"></label>
+      <label>Trip fare (₹)<input name="fare" type="number" inputmode="decimal" min="0" max="9999999" step="0.01" required value="6500"></label>
+      <label>Tolls &amp; parking (₹)<input name="extras" type="number" inputmode="decimal" min="0" max="9999999" step="0.01" required value="450"></label>
+      <label>Advance (₹)<input name="advance" type="number" inputmode="decimal" min="0" max="9999999" step="0.01" required value="2000"></label>
+      <div class="out">Balance due<output name="total" aria-live="polite">₹4,950</output></div>
+    </div>
+    <div class="editor-actions"><button type="reset">Reset sample</button><button type="submit" class="primary">Update sample<svg><use href="#arrow"/></svg></button></div>
+  </form>
+</dialog>
+</body>
+</html>

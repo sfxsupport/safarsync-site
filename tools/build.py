@@ -3,6 +3,7 @@
 Order: convert.py (old pages -> clean URLs + brand) -> shared pieces (nav, footer, JSON-LD, analytics) -> new pages
 (site-src/pages/*.py, each defines PAGE = {...}) -> sitemap.xml, robots.txt, CNAME, 404.html.
 Run: python3 tools/build.py"""
+import invoice
 import datetime, glob, importlib.util, json, os, re, shutil, subprocess, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -187,6 +188,8 @@ def main():
     for p in load_pages():
         write(p["path"], page_html(p, body_open, foot))
         urls.append((p["path"], p["lastmod"], p.get("priority", "0.7")))
+    invoice.render(invoice.ROOT / "docs" / "invoice", app_url=CFG.get("invoice_app_url", ""))
+    urls.append((invoice.SLUG, invoice.UPDATED, "0.9"))
     # static files
     for name in ("robots.txt", "404.html", "CNAME"):
         src = os.path.join(ROOT, "site-src", name)
