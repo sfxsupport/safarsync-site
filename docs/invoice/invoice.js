@@ -9,6 +9,7 @@ document.addEventListener('keydown', event => {
   }
 });
 const editor = document.querySelector('#editor');
+if(editor) {
 const modal = editor.closest('dialog');
 const sample = document.querySelector('#sample');
 const get = name => editor.elements.namedItem(name);
@@ -57,6 +58,7 @@ editor.addEventListener('submit',event => {
 });
 document.querySelector('#print').onclick = () => window.print();
 
+}
 // Only the app-hosted copy has same-origin workspace and session endpoints.
 async function updateAccess() {
   const [config,session] = await Promise.all([fetch('/workspace.json'),fetch('/api/session')]);
@@ -73,6 +75,7 @@ async function updateAccess() {
     login.hidden=true;
   }
   const approval=document.querySelector('#approval');
+  if(!approval) return;
   if (closed && !signedIn) {
     approval.textContent='New registrations are paused. Existing agencies can sign in to renew by UPI.';
     document.querySelector('.terms').textContent='New registrations are paused.';

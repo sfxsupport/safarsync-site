@@ -1,0 +1,108 @@
+.bar nav a[aria-current]{color:var(--blue);text-decoration:underline;text-underline-offset:8px}
+.library,.discover{background:#f6faff}
+.library-head{background:linear-gradient(105deg,#f3faff,#dbf1ff);border-bottom:1px solid var(--border);overflow:hidden}
+.library-head .wrap{position:relative;padding:35px 0 46px}
+.library-head .wrap:after{content:"";position:absolute;right:-12%;bottom:-1px;width:56%;aspect-ratio:1600/340;background:url(/invoice/road.svg) center bottom/cover;mask-image:linear-gradient(90deg,transparent,#000 26%);pointer-events:none}
+.library-head h1{font-size:clamp(35px,4.2vw,62px);line-height:1.09;margin:20px 0 13px;letter-spacing:-.048em;max-width:73%;position:relative;z-index:1}
+.library-head p{font-size:18px;max-width:min(57%,640px);color:var(--muted);line-height:1.55}
+.trail{font-size:14px;color:#56718d;display:flex;gap:12px}
+.trail a,.cost a:not(.primary),.more{font-weight:690;color:#075bbe}
+.lib-content{padding:40px 0 65px}
+.entries{display:grid;gap:18px;grid-template-columns:repeat(3,minmax(0,1fr))}
+.entry{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:15px;background:#fff;border:1px solid #d7e5f3;box-shadow:0 3px 12px #183e6810;border-radius:18px;padding:25px;transition:border-color .15s,box-shadow .15s}
+.entry:hover{border-color:#62a5f2;box-shadow:0 5px 18px #185a9b17}
+.entry span{display:grid;place-items:center;width:48px;height:48px;border-radius:14px;background:#e4f1ff;color:#085fc2}
+.entry span svg{width:25px;height:25px}
+.entry>svg{position:absolute;right:22px;top:36px;color:#2468b6}
+.entry.tools span{background:#dff7ef;color:#037260}
+.entry.help span{background:#eee9ff;color:#6545b9}
+.entry.pricing span{background:#ffefe0;color:#955320}
+.entry h3{font-size:21px;letter-spacing:-.035em;line-height:1.25;margin:0 0 7px}
+.entry p,.sheet .hint,.offer p,.notes p,.how p,.cost p{color:var(--muted);line-height:1.62}
+.entry p{font-size:15px}
+.discover{padding:60px 0}
+.discover h2{margin:0 0 28px}
+.offer,.notes{display:flex;justify-content:space-between;align-items:center;gap:36px;margin-top:38px}
+.offer{background:#e2f1ff;padding:30px 36px;border-radius:20px}
+.library h2,.offer h2{font-size:24px;letter-spacing:-.035em}
+.offer p,.notes p,.how p{margin-top:7px}
+.workbench,.cost{display:grid;grid-template-columns:1.1fr 1fr;gap:28px;align-items:start}
+.sheet,.how{border-radius:20px;border:1px solid var(--border);background:white;padding:clamp(20px,2.3vw,36px);box-shadow:0 5px 14px #14467508;min-width:0}
+.sheet-top,.line,.sum{display:flex;align-items:center;justify-content:space-between;gap:14px}
+.sheet-top{margin-bottom:16px}
+.sheet-top button{font-weight:650;color:var(--blue);min-height:44px}
+.sheet select{min-width:0;width:100%;border-radius:9px;border:1px solid #b8cde3;padding:9px;background:white;color:var(--navy);font:inherit;font-size:16px;min-height:46px}
+.sheet .hint{margin-top:19px;font-size:14px}
+.sheet.output{border-top:5px solid var(--blue);overflow-wrap:anywhere}
+.sheet.output small{font-weight:700;color:var(--blue);margin-bottom:8px;letter-spacing:.07em;text-transform:uppercase}
+[data-bill]{display:grid;margin-top:18px;padding:15px 18px;background:#edf6ff;border-radius:12px;font-size:15px}
+[data-bill]:empty{display:none}
+[data-bill] b{margin-top:8px}
+[data-result]{margin:16px 0 0}
+.line,.sum{padding:9px 0;color:var(--muted)}
+.line b,.sum b{color:var(--navy);text-align:right;font-variant-numeric:tabular-nums}
+.sum{margin-top:12px;border-top:1px dashed #b1cbe0;padding:18px 0 0;font-weight:700;color:var(--navy);flex-wrap:wrap}
+.sum b{font-size:28px;color:var(--blue);letter-spacing:-.04em}
+.sheet.output .primary{width:100%;margin-top:17px}
+.sheet.output button:disabled{opacity:.55;cursor:default}
+.problem{color:#a43117}
+.message{border-radius:12px;padding:16px;background:#e3f9f0;line-height:1.7}
+[data-feedback]:not(:empty){display:block;margin-top:10px;text-align:center;color:var(--sea)}
+.notes>div:first-child{flex:1}
+.notes .entries{grid-template-columns:1fr;flex-basis:39%}
+.how{margin:0;list-style:none;counter-reset:steps}
+.how li{padding:0 0 20px 59px;position:relative;counter-increment:steps;max-width:850px}
+.how li:before{content:counter(steps);position:absolute;left:0;top:0;background:var(--ice);color:var(--blue);width:40px;height:40px;display:grid;place-items:center;font-weight:740;border-radius:14px}
+.how li+li{margin-top:14px}
+.how li:last-child{padding-bottom:0}
+.cost{grid-template-columns:1fr 1.35fr;gap:6%}
+.cost .sheet p{margin:8px 0}
+.cost .sheet b{font-size:44px;color:var(--blue);letter-spacing:-.05em}
+.cost ul{padding-left:20px;line-height:1.7;margin:12px 0 26px}
+.cost>div+div p{margin:8px 0 18px}
+@media(max-width:1100px){
+  .bar .wrap>nav{gap:5px}
+  .entry{padding:20px}
+  .entry>svg{top:33px}
+}
+@media(max-width:900px){
+  .entries{grid-template-columns:1fr 1fr}
+  .workbench,.cost{grid-template-columns:1fr 1fr;gap:14px}
+  .sheet .fields{gap:12px}
+}
+@media(max-width:760px){
+  .lib-content{padding-block:22px 34px}
+  .library-head .wrap{padding:20px 0 0}
+  .library-head .wrap:after{display:block;position:relative;mask-image:none;right:auto;width:110%;margin:7px -5% 0;height:78px;aspect-ratio:auto;background-size:auto 105%;background-position:25% bottom}
+  .library-head p,.library-head h1{max-width:100%}
+  .library-head p{font-size:16px}
+  .library-head h1{margin-block:12px;font-size:34px}
+  .entries,.workbench,.cost{grid-template-columns:minmax(0,1fr);gap:13px}
+  .discover{padding-block:35px}
+  .discover h2{font-size:28px;margin-bottom:20px}
+  .entry{display:grid;grid-template-columns:40px 1fr 16px;gap:12px;align-items:start;padding:17px 13px;border-radius:15px}
+  .entry span{width:40px;height:40px;border-radius:12px}
+  .entry span svg{width:21px;height:21px}
+  .entry>svg{position:static;width:17px}
+  .entry h3{font-size:18px;margin-bottom:4px}
+  .entry p{font-size:14px;line-height:1.45}
+  .offer,.notes{flex-direction:column;align-items:stretch;gap:18px;margin-top:26px}
+  .offer{padding:24px 18px}
+  .notes>div:first-child{padding-inline:6px}
+  .library h2{font-size:21px}
+  .sheet .fields{gap:13px 9px}
+  .sheet .fields label{font-size:13px}
+  .sheet .fields input{align-self:end}
+  .sheet,.how{padding:17px}
+  .sheet-top{margin-bottom:10px}
+  .how li{padding-left:0}
+  .how li:before{float:left;width:28px;height:28px;position:static;margin:0 9px 6px 0;border-radius:9px}
+  .how li h2{line-height:1.3}
+  .how li p{clear:both}
+  .cost>div+div{padding:16px 5px}
+}
+@media print{
+  .library-head,.workbench form,.output button,.notes,.offer,.discover,[data-feedback]{display:none!important}
+  .library,.workbench,.lib-content{display:block;width:100%;background:white;padding:0}
+  .output.sheet{box-shadow:none;break-inside:avoid}
+}

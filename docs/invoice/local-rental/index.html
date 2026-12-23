@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#ffffff">
+  <title>Local rental invoice | SafarSync Invoice</title>
+  <meta name="description" content="Show the base package, extra distance and overtime as separate lines on a city hire bill.">
+  <link rel="canonical" href="https://safarsync.com/invoice/local-rental/">
+  <meta property="og:title" content="Local rental invoice | SafarSync Invoice">
+  <meta property="og:description" content="Show the base package, extra distance and overtime as separate lines on a city hire bill.">
+  <meta property="og:url" content="https://safarsync.com/invoice/local-rental/">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://safarsync.com/img/travel-manager-logo.png">
+  <link rel="icon" href="/img/travel-manager-logo.png">
+  <link rel="stylesheet" media="screen" href="/extra.css">
+  <link rel="preload" href="/invoice/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/invoice/invoice.css">
+  <script defer src="/invoice/invoice.js"></script>
+  <link rel="stylesheet" href="/invoice/library.css">
+  <script defer src="/invoice/library.js"></script>
+</head>
+<body data-mode="marketing">
+<svg class="sprites" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+ <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+ <symbol id="edit" viewBox="0 0 24 24"><path d="M15 5l4 4M4 20l5-1L21 7c2-2-2-6-4-4L5 15z"/></symbol>
+ <symbol id="file" viewBox="0 0 24 24"><path d="M14 2H5a1 1 0 0 0-1 1v18a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1V8zM14 2v6h6M8 12h8m-8 5h6"/></symbol>
+ <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></symbol>
+ <symbol id="check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+ <symbol id="car" viewBox="0 0 24 24"><path d="m3 10 2-5h14l2 5m-18 0h18l1 3v5H2v-5zm2 8v2m14-2v2M6 14h1m10 0h1M2 9h1m18 0h1"/></symbol>
+ <symbol id="share" viewBox="0 0 24 24"><circle cx="5" cy="12" r="3"/><circle cx="18" cy="5" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8 11 7-5m-7 7 7 5"/></symbol>
+ <symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12m0-12L6 18"/></symbol>
+ <symbol id="calculator" viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="3"/><path d="M8 6h8M8 11h.2m3.8 0h.2m3.8 0h.2M8 15h.2m3.8 0h.2m3.8 0v3M8 18h.2m3.8 0h.2"/></symbol>
+ <symbol id="guide" viewBox="0 0 24 24"><path d="M12 6Q6 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></symbol>
+</svg>
+<a href="#main" class="skip">Skip to content</a>
+<header class="bar">
+  <div class="wrap">
+    <a class="brand" href="/invoice/" aria-label="SafarSync Invoice home"><img alt="" src="/img/travel-manager-logo.png" width="38" height="38">SafarSync<span>Invoice</span></a>
+    <nav aria-label="Main"><a aria-current="page" href="/invoice/templates/">Templates</a><a href="/invoice/tools/">Tools</a><a href="/invoice/pricing/">Pricing</a><a href="/invoice/help/">Help</a></nav>
+    <div class="account"><a href="/invoice/pricing/">₹49/mo</a><a class="primary small" data-trial href="https://wa.me/919414849173?text=Hi%20SafarSync%2C%20I%20would%20like%20a%207-day%20trial%20of%20SafarSync%20Invoice%20%28%E2%82%B949/month%29.">Request trial<svg><use href="#arrow"/></svg></a></div>
+    <details class="menu"><summary aria-label="Menu"><svg viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg></summary><nav aria-label="Mobile"><a aria-current="page" href="/invoice/templates/">Templates</a><a href="/invoice/tools/">Tools</a><a href="/invoice/pricing/">Pricing</a><a href="/invoice/help/">Help</a><a data-trial href="https://wa.me/919414849173?text=Hi%20SafarSync%2C%20I%20would%20like%20a%207-day%20trial%20of%20SafarSync%20Invoice%20%28%E2%82%B949/month%29.">Request trial</a></nav></details>
+  </div>
+</header>
+<main class="library" id="main"><div class="library-head"><div class="wrap"><div class="trail"><a href="/invoice/">Invoice</a> / <a href="/invoice/templates/">Invoice templates</a></div><h1>Local rental invoice</h1><p>Show the base package, extra distance and overtime as separate lines on a city hire bill.</p></div></div><div class="wrap lib-content"><section class="workbench" data-kind="local-rental">
+    <form class="sheet" autocomplete="off"><div class="sheet-top"><h2>Edit this sample</h2><button type="reset">Reset</button></div>
+    <div class="fields"><label>Agency<input name="agency" value="Hillside Cabs" maxlength="60" required></label><label>Customer<input name="customer" value="Meera Sharma" maxlength="60" required></label><label>Trip / route<input name="trip" value="City hire · Jaipur" maxlength="60" required></label><label>Booking details<input name="ref" value="8 hours · 80 km included" maxlength="60" required></label><label>Rental package (₹)<input name="line0" type="number" value="2200" min="0" max="9999999" step="0.01" inputmode="decimal" required></label><label>Extra kilometres (₹)<input name="line1" type="number" value="300" min="0" max="9999999" step="0.01" inputmode="decimal" required></label><label>Overtime (₹)<input name="line2" type="number" value="200" min="0" max="9999999" step="0.01" inputmode="decimal" required></label><label>Advance (₹)<input name="advance" type="number" value="500" min="0" max="9999999" step="0.01" inputmode="decimal" required></label></div><p class="hint">This example stays in your browser. Refresh to clear changes.</p></form>
+    <div class="sheet output"><small>Sample only</small><h2>Local rental invoice</h2><div data-bill></div><div data-result aria-live="polite"></div>
+    <p class="hint">Illustrative sample only. No invoice or receipt has been issued.</p>
+    <button type="button" class="primary" data-print><svg aria-hidden="true"><use href="#download"/></svg>Print / Save PDF</button><span role="status" data-feedback></span></div>
+    </section><aside class="notes"><div><h2>How to use this example</h2><p>Keep pickup and drop times with the opening and closing odometer readings. Apply the extra kilometre rate only to distance above the agreed package limit.</p></div><div class="entries"><a class="entry tools" href="/invoice/local-package/"><span><svg aria-hidden="true"><use href="#calculator"/></svg></span><div><h3>Local package calculator</h3><p>Work out the cost of a local rental when the trip goes over time or distance.</p></div><svg aria-hidden="true"><use href="#arrow"/></svg></a></div></aside><div class="offer"><div><h2>SafarSync Invoice</h2><p>7 days free after approval, then ₹49/month.</p></div><a href="https://wa.me/919414849173?text=Hi%20SafarSync%2C%20I%20would%20like%20a%207-day%20trial%20of%20SafarSync%20Invoice%20%28%E2%82%B949/month%29." data-trial class="primary">Trial via WhatsApp<svg><use href="#arrow"/></svg></a></div></div></main><footer><div class="wrap"><b>SafarSync Invoice</b><a href="/invoice/templates/">Templates</a><a href="/invoice/tools/">Tools</a><a href="/invoice/pricing/">Pricing</a><a href="/invoice/help/">Help</a><a href="https://safarsync.com/">All products</a><a href="https://safarsync.com/privacy/">Privacy</a><a href="mailto:founders@sfxsupport.com">Contact</a></div></footer></body></html>

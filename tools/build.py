@@ -189,7 +189,7 @@ def main():
         write(p["path"], page_html(p, body_open, foot))
         urls.append((p["path"], p["lastmod"], p.get("priority", "0.7")))
     invoice.render(invoice.ROOT / "docs" / "invoice", app_url=CFG.get("invoice_app_url", ""))
-    urls.append((invoice.SLUG, invoice.UPDATED, "0.9"))
+    urls.extend((url, invoice.UPDATED, "0.9") for url in invoice.urls())
     # static files
     for name in ("robots.txt", "404.html", "CNAME"):
         src = os.path.join(ROOT, "site-src", name)
