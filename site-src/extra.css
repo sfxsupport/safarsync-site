@@ -57,3 +57,11 @@ header nav a{white-space:nowrap;padding-left:.6rem!important;padding-right:.6rem
 header .ml-auto>a[href*="travel-manager"]{white-space:nowrap}
 @media(max-width:1279px){header .ml-auto>a[href*="travel-manager"]{display:none!important}}
 @media(max-width:767px){.hc.call{display:inline-flex;width:2.5rem;padding:0;justify-content:center}}
+
+/* First action on operator and guide pages */
+.art .next-step{display:flex;align-items:center;flex-wrap:wrap;gap:.75rem 1.3rem;margin-top:1.25rem}
+.art .next-step a{display:inline-flex;align-items:center;min-height:44px;font-size:15px;font-weight:600}
+.art .next-step a:first-child{background:#0f1222;color:white;border-radius:2rem;padding:.65rem 1.25rem;text-decoration:none}
+.art .next-step a:first-child:hover{background:#1f55d6}
+.art .tool summary{font-size:15px;list-style:revert}
+.tool button:disabled{opacity:.65;cursor:wait}

@@ -1,5 +1,7 @@
 """Buyer pages for two verified SafarSync fleet workflows."""
 
+from demo_topics import ACTIONS
+
 D = "https://safarsync.com"
 UPDATED = "2026-12-29"
 
@@ -24,7 +26,7 @@ def page(path, title, description, crumb, body):
              "operatingSystem": "Web, Android, iOS",
              "publisher": {"@id": D + "/#organization"}},
         ],
-        "body": body,
+        "body": body.replace("</p></div>", "</p></div>" + ACTIONS, 1),
     }
 
 

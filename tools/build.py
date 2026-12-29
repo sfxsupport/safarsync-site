@@ -4,6 +4,7 @@ Order: convert.py (old pages -> clean URLs + brand) -> shared pieces (nav, foote
 (site-src/pages/*.py, each defines PAGE = {...}) -> sitemap.xml, robots.txt, CNAME, 404.html.
 Run: python3 tools/build.py"""
 import invoice
+from demo_topics import tailor_demo
 import datetime, glob, importlib.util, json, os, re, shutil, subprocess, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -153,7 +154,7 @@ def page_html(p, body_open, foot):
     main = f'<main id="main" class="pb-20 md:pb-0"><article class="art">{crumb_html}{p["body"]}</article></main>\n'
     html = head + body_open + main + foot + (p.get("script", "")) + "</body></html>\n"
     html = re.sub(r'(<div class="cta">(?:(?!</div>).)*?)(</div>)', lambda m: m.group(1) + CTA_LINE + m.group(2), html, flags=re.S) if "cta-contact" not in html else html
-    return html
+    return tailor_demo(html, path)
 
 
 def load_pages():

@@ -1,3 +1,5 @@
+from demo_topics import ACTIONS, FOCUS
+
 D = "https://safarsync.com"
 DEMO = "/book-demo/"
 def fig(src, alt, cap, w, h, cls=""):
@@ -5,23 +7,26 @@ def fig(src, alt, cap, w, h, cls=""):
 def faq_html(f): return "<h2>Questions</h2>" + "".join(f"<details><summary>{q}</summary><p>{a}</p></details>" for q, a in f)
 CTA = f'<div class="cta"><h2>See it on your own trips</h2><p>A free 20-minute demo on your kind of bookings. Plans from ₹200 a month, priced by the number of users, no setup fee.</p><a class="btn btn-lg" href="{DEMO}">Book a free demo</a></div>'
 def money(path, title, desc, h1, answer, sections, faq, name, cat, crumb):
-    body = f'<h1>{h1}</h1><div class="answer"><p>{answer}</p></div>' + sections + faq_html(faq) + CTA
+    actions = ACTIONS if path in FOCUS else ""
+    body = f'<h1>{h1}</h1><div class="answer"><p>{answer}</p></div>{actions}' + sections + faq_html(faq) + CTA
     ld = [{"@type": "SoftwareApplication", "@id": D + "/#software", "name": "SafarSync", "applicationCategory": "BusinessApplication", "applicationSubCategory": "Travel agency and taxi fleet management software", "operatingSystem": "Web, Android, iOS", "url": D + "/", "description": "Cloud software for Indian taxi operators and travel agencies: bookings, duty slips, drivers, vehicles, GST invoices, payments and khata.", "publisher": {"@id": D + "/#organization"}},
           {"@type": "WebPage", "@id": D + path + "#webpage", "url": D + path, "name": title, "description": desc, "about": {"@id": D + "/#software"}, "inLanguage": "en-IN"},
           {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faq]}]
-    return {"path": path, "title": title, "description": desc, "crumbs": [("Home", "/")], "crumb_name": crumb, "ld": ld, "body": body, "priority": "0.9"}
+    return {**({"lastmod": "2026-12-29"} if path in FOCUS else {}), "path": path, "title": title, "description": desc, "crumbs": [("Home", "/")], "crumb_name": crumb, "ld": ld, "body": body, "priority": "0.9"}
 
 P = []
 P.append(money("/taxi-booking-software/", "Taxi Booking Software for Operators in India | SafarSync",
- "Back-office taxi booking software for Indian operators: bookings, car and driver allotment, duty slips, GST invoices and khata. Plans from ₹200 a month.",
- "Taxi booking software for Indian taxi operators",
- "SafarSync is the back-office system for a taxi operator: take a booking, give it a car and driver, get the duty slip filled by the driver's phone, then raise the GST invoice and track the khata. It is for booked duties such as local, airport and outstation, not a rider app like Ola or Uber.",
- '''<h2 id="what">What does taxi booking software do for an operator?</h2>
-<p>It replaces the register, the WhatsApp threads and the Excel sheet with one system. A booking is made in one form with the passenger, trip, car and advance. One save creates the booking, its duty slip and the receipt.</p>
-<ul><li>Returning passengers are picked from a list, never typed again.</li><li>Your rate appears when you choose the car type.</li><li>Free cars and drivers show in green, so nothing is double booked.</li><li>Weddings and events: many cars on one booking.</li></ul>''' +
+ "Manage local, airport and outstation cab bookings in India. Check driver availability, assign a taxi, record an advance and bill from the duty slip.",
+ "Taxi booking software for Indian cab operators",
+ "Take a taxi booking by phone or through your own booking link. In SafarSync, the office can check available cars and drivers, record an advance, send trip details on WhatsApp and invoice the customer from the completed duty slip.",
+ '''<h2 id="what">What should you record before dispatch?</h2>
+<p>Choose the agent or your own account, pick an existing passenger or add a new one, then enter the route and reporting time. The vehicle category brings up your rate. <a href="/help/create-booking/">See the booking form step by step</a>.</p>
+<ul><li><strong>Airport pickup.</strong> Check the terminal, meeting point and flight time with the passenger before sending the driver.</li>
+<li><strong>Outstation trip.</strong> Set both dates. Agree on return distance, minimum kilometres and night charges with a <a href="/tools/travel-quote-generator/">written taxi quote</a>.</li>
+<li><strong>Wedding or group booking.</strong> Add multiple cars to one booking. Check the duty slip for each car before sharing assignments.</li></ul>''' +
  fig("/img/app/new-booking.png", "SafarSync new booking form with passenger, trip, car and advance", "A booking in one form.", 2049, 1230) +
  '''<h2 id="allot">How do you give a car and driver to a trip?</h2>
-<p>Pick a free car and driver from the booking. The driver gets the duty on the phone and your list shows every car on every day. Step by step: <a href="/help/assign-car-driver/">give a car and driver to a trip</a>.</p>''' +
+<p>Open the duty slip and choose <strong>Assign vehicle</strong>. Look for a green dot by the car and check the driver’s availability too. For a transporter’s car, enter the supplier’s car and driver details. <a href="/help/assign-car-driver/">Follow the assignment steps</a> or see how to <a href="/fleet-management-software-taxi-operators/">manage owned and attached taxis</a>.</p>''' +
  fig("/img/app/free-cars.png", "SafarSync list of free cars and drivers for a trip", "Free cars and drivers at a glance.", 2049, 1230) +
  '''<h2 id="after">What happens after the trip?</h2>
 <p>The driver's phone adds km, toll and the passenger's signature to the <a href="/digital-duty-slip-software/">duty slip</a>. The <a href="/gst-invoicing-taxi-travel/">GST invoice</a> is made from the trip, with the advance taken off, and the <a href="/agent-vendor-driver-khata/">khata</a> updates by itself.</p>
@@ -32,14 +37,18 @@ P.append(money("/taxi-booking-software/", "Taxi Booking Software for Operators i
   ("How much does it cost?", "Plans start from ₹200 a month, priced by the number of users, with no setup fee. A free demo call suggests the right plan for your fleet.")],
  "", "", "Taxi booking software"))
 
-P.append(money("/travel-agency-software/", "Travel Agency and Tour Operator Software India | SafarSync",
- "Software for Indian travel agencies and tour operators who run cabs: customer booking link, bookings, duty slips, agent and vendor khata, GST invoices.",
- "Travel agency software for tour operators who run cabs",
- "SafarSync is for travel agencies that book and run cars and tours for customers and agents: take the request, allot a car and driver, track advances, bill with GST and keep each agent's and vendor's khata. It focuses on road travel and cab operations, not flights and hotel inventory.",
- '''<h2 id="what">What does a travel agency need from software?</h2>
-<ul><li>A fast way to take enquiries and turn them into bookings.</li><li>Cars and drivers, yours and attached, allotted without clashes.</li><li>Money tracked per agent and per vendor.</li><li>A GST invoice that follows from the trip.</li></ul>
-<h2 id="request">How do customers send requests?</h2>
-<p>Give customers your own booking link with your logo, Call and WhatsApp buttons. It has three screens on the phone, with no app and no login. Requests arrive with a red count, and by email or WhatsApp, and you accept with one tap. See <a href="/customer-booking-link/">the customer booking link</a>.</p>''' +
+P.append(money("/travel-agency-software/", "Travel Agency Software India for Cab and Tour Bookings | SafarSync",
+ "Manage road tours and cab bookings for Indian travel agencies. Share a quote, accept enquiries, assign a vendor’s car and track advances and agent balances.",
+ "Travel agency software for cab bookings and road tours in India",
+ "SafarSync helps travel agencies handle direct enquiries and trips booked by agents. Agree on a fare, record the booking and advance, assign your own car or a vendor’s, then check the signed duty slip before raising the invoice.",
+ '''<h2 id="what">An agent needs a car for a two-day tour</h2>
+<p>The passenger will travel, the agent will pay, and a local vendor will supply the car. Keep those roles separate from the first quote.</p>
+<ol><li><strong>Quote the itinerary.</strong> Confirm both travel dates, the return distance, driver allowance and exclusions. Try the <a href="/tools/travel-quote-generator/">free travel quote generator</a>.</li>
+<li><strong>Book against the agent.</strong> Choose the agent under Agent/Vendor, enter the passenger’s details and record the advance. See <a href="/help/create-booking/">how to create a booking</a>.</li>
+<li><strong>Assign the vendor’s car.</strong> On the duty slip choose Given to Agent/Vendor and record the vehicle, driver and phone number. Check the <a href="/fleet-management-software-taxi-operators/">fleet assignment workflow</a>.</li>
+<li><strong>Check both balances.</strong> After the trip, compare the signed slip with the agreed fare. Check what the agent still owes you separately from the amount due to the vendor.</li></ol>
+<h2 id="request">What changes for a direct booking?</h2>
+<p>Share your <a href="/customer-booking-link/">customer booking link</a>. The customer sends a request without installing an app. Check the route and agree on the fare before you <a href="/help/booking-link-accept/">accept and create the booking</a>.</p>''' +
  fig("/img/app/accept.png", "SafarSync request from the customer booking link waiting for acceptance", "Accept a request in one tap.", 2049, 1230) +
  '''<h2 id="money">How does money work with agents and vendors?</h2>
 <p>Each agent's and transporter's khata updates by itself from invoices and payments, and payments clear the oldest bills first. You can send a statement as PDF or Excel. Read <a href="/agent-vendor-driver-khata/">how khata works</a>.</p>
@@ -67,11 +76,14 @@ P.append(money("/digital-duty-slip-software/", "Digital Duty Slip Software for T
   ("Can I get a free duty slip format first?", "Yes. The printable duty slip template on this site is free and works without signing up.")],
  "", "", "Duty slip software"))
 
-P.append(money("/driver-app/", "Driver App for Taxi Operators: Trips, Duty Slips, Salary | SafarSync",
- "A driver app for taxi fleets: start trips with an odometer photo, add toll and fuel with receipts, take the passenger's signature, see leave and salary.",
- "Driver app for taxi operators",
- "The SafarSync driver app lets each driver sign in with a mobile number and PIN and see only their own trips, leave and salary. They start a trip with an odometer photo, add toll, parking and fuel with receipt photos, and end it with a signature. They never see fares, invoices or khata.",
- '''<h2 id="driver">What does a driver see?</h2>
+P.append(money("/driver-app/", "SafarSync Driver App for Taxi Fleets | Login and Duty Slips",
+ "Sign in with your mobile number and PIN, open My duties, record trip expenses and collect a passenger signature. See the driver and office setup steps.",
+ "SafarSync driver app for taxi operators",
+ "Drivers sign in with the mobile number and PIN set up by their office. Open My duties to find the assigned trip, check pickup details and start with an odometer photo. The driver can record expenses and collect the passenger’s signature on the phone.",
+ '''<h2 id="driver">How do I log in and find my trip?</h2>
+<p>Ask your office to confirm the mobile number on your employee record and set up your phone login. If the trip is missing, ask the dispatcher to check the <a href="/help/assign-car-driver/">driver assigned to the duty slip</a>.</p>
+<p><a href="/help/driver-trip/">Follow the driver’s screen-by-screen guide</a> or <a href="/help/add-employee/">set up a driver login as the owner</a>.</p>
+<h2>What does a driver see?</h2>
 <ul><li>Their own duties, with the car, passenger, pickup and time.</li><li>Leave requests.</li><li>This month's salary.</li></ul>
 <p>They never see fares, invoices or khata.</p>''' +
  fig("/img/driver/04-trip-running.png", "SafarSync driver app showing a running trip", "A running trip on the driver's phone.", 600, 1300, "phone") +
@@ -108,7 +120,7 @@ P.append(money("/customer-booking-link/", "Customer Booking Link for Taxi and Tr
 <p>They choose pickup and drop from the map, add stops and night stays, pick the car and the time, and send. Step by step: <a href="/help/booking-link-customer/">what your customer does on the booking link</a>.</p>''' +
  fig("/img/link/01-open.png", "SafarSync customer booking page on a phone", "Your own page, with your logo.", 600, 1300, "phone") +
  '''<h2 id="you">What do you do?</h2>
-<p>Requests arrive with a red count, and by email or WhatsApp. You check and accept with one tap: <a href="/help/booking-link-accept/">accept a request</a>. To get your link and QR code: <a href="/help/booking-link-setup/">get your own booking link</a>.</p>
+<p>Check the pickup, stops and date. Agree on the fare by call or WhatsApp before you <a href="/help/booking-link-accept/">accept the request</a>. Then <a href="/taxi-booking-software/">assign a car and driver</a>. To share your page, <a href="/help/booking-link-setup/">get your booking link and QR code</a>.</p>
 <h2 id="spam">What about spam?</h2>
 <p>Spam is stopped by a human check and limits per number. Share the link or its QR code anywhere: on WhatsApp, Google Business Profile or a car sticker.</p>''',
  [("Does my customer need to install an app?", "No. The booking link works in the phone's browser, with no app and no login."),
