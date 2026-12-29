@@ -14,25 +14,59 @@ def money(path, title, desc, h1, answer, sections, faq, name, cat, crumb):
           {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faq]}]
     return {**({"lastmod": "2026-12-29"} if path in FOCUS else {}), "path": path, "title": title, "description": desc, "crumbs": [("Home", "/")], "crumb_name": crumb, "ld": ld, "body": body, "priority": "0.9"}
 
+def booking_walkthrough():
+    # Keep the help screenshots as the single source for the product UI.
+    steps = [
+        ("route", "Route", "create-booking/06", "Set the pickup and drop",
+         "Pickup at Hotel Clarks Amer in Jaipur and drop at Udaipur City Palace",
+         "Choose Outstation and set the reporting time. Enter the hotel in Jaipur as the pickup and City Palace in Udaipur as the drop. Confirm the meeting point with the passenger."),
+        ("advance", "Advance", "create-booking/09", "Record the ₹2,000 advance",
+         "Booking source set to WhatsApp, amount received 2000 and payment method UPI",
+         "Enter WhatsApp as the source and UPI as the payment method. Leave the car and driver on <strong>Assign later</strong>. Select <strong>Create booking</strong> to get the booking number, duty slip and advance receipt."),
+        ("car", "Car", "assign-car-driver/03", "Check which cars are free",
+         "Vehicle selector showing one booked Innova, one in the workshop and a free Ertiga",
+         "Open the duty slip and choose <strong>Assign vehicle</strong>. One Innova is booked and the other is in the workshop. The Ertiga is free. Agree on the change of vehicle and fare with the customer before switching."),
+        ("driver", "Driver", "assign-car-driver/04", "Assign the driver and share the trip",
+         "Driver selector beside the chosen Ertiga with free and booked drivers marked separately",
+         "Choose a free driver and save. Once the slip shows <strong>Assigned</strong>, use <strong>Send to driver</strong> to open the trip details in WhatsApp. Review the message before sending it."),
+    ]
+    panels = []
+    for number, (key, label, image, title, alt, description) in enumerate(steps, 1):
+        src = f"/img/help/{image}.png"
+        checked = " checked" if number == 1 else ""
+        panels.append(f"""
+<input type="radio" id="trip-{key}" name="trip-step" aria-describedby="trip-{key}-title"{checked}>
+<label for="trip-{key}"><span>{number}</span>{label}</label>
+<figure class="trip-{key}">
+<figcaption><strong id="trip-{key}-title">{title}</strong>{description}</figcaption>
+<a class="trip-screen" href="{src}" target="_blank" rel="noopener" aria-label="View full {label.lower()} screen in a new tab">
+<span class="screen-detail"><img src="{src}" alt="{alt}" width="1920" height="1140" loading="lazy"></span>
+<span class="screen-link">View full screen ↗</span></a>
+</figure>""")
+    return ('<fieldset class="trip-example"><legend>Explore the four booking screens</legend>'
+            + "".join(panels) + '</fieldset>')
+
+
 P = []
 P.append(money("/taxi-booking-software/", "Taxi Booking Software for Operators in India | SafarSync",
- "Manage local, airport and outstation cab bookings in India. Check driver availability, assign a taxi, record an advance and bill from the duty slip.",
+ "See a taxi booking from WhatsApp enquiry to invoice. Record an advance, check available cars and drivers, send duty details and track the balance in SafarSync.",
  "Taxi booking software for Indian cab operators",
- "Take a taxi booking by phone or through your own booking link. In SafarSync, the office can check available cars and drivers, record an advance, send trip details on WhatsApp and invoice the customer from the completed duty slip.",
- '''<h2 id="what">What should you record before dispatch?</h2>
-<p>Choose the agent or your own account, pick an existing passenger or add a new one, then enter the route and reporting time. The vehicle category brings up your rate. <a href="/help/create-booking/">See the booking form step by step</a>.</p>
-<ul><li><strong>Airport pickup.</strong> Check the terminal, meeting point and flight time with the passenger before sending the driver.</li>
-<li><strong>Outstation trip.</strong> Set both dates. Agree on return distance, minimum kilometres and night charges with a <a href="/tools/travel-quote-generator/">written taxi quote</a>.</li>
-<li><strong>Wedding or group booking.</strong> Add multiple cars to one booking. Check the duty slip for each car before sharing assignments.</li></ul>''' +
- fig("/img/app/new-booking.png", "SafarSync new booking form with passenger, trip, car and advance", "A booking in one form.", 2049, 1230) +
- '''<h2 id="allot">How do you give a car and driver to a trip?</h2>
-<p>Open the duty slip and choose <strong>Assign vehicle</strong>. Look for a green dot by the car and check the driver’s availability too. For a transporter’s car, enter the supplier’s car and driver details. <a href="/help/assign-car-driver/">Follow the assignment steps</a> or see how to <a href="/fleet-management-software-taxi-operators/">manage owned and attached taxis</a>.</p>''' +
- fig("/img/app/free-cars.png", "SafarSync list of free cars and drivers for a trip", "Free cars and drivers at a glance.", 2049, 1230) +
- '''<h2 id="after">What happens after the trip?</h2>
-<p>The driver's phone adds km, toll and the passenger's signature to the <a href="/digital-duty-slip-software/">duty slip</a>. The <a href="/gst-invoicing-taxi-travel/">GST invoice</a> is made from the trip, with the advance taken off, and the <a href="/agent-vendor-driver-khata/">khata</a> updates by itself.</p>
-<h2 id="who">Who is it for?</h2>
-<p>Taxi operators, fleet owners with their own and attached vehicles, and travel agencies that run cabs. If you also take bookings from customers directly, give them your own <a href="/customer-booking-link/">booking link</a>.</p>''',
- [("Is SafarSync a ride-hailing app like Ola or Uber?", "No. It is back-office software for operators who run booked duties: you take the booking, allot the car and driver, and bill the customer or agent. It does not match random riders with nearby cars."),
+ "Record a cab booking now and assign the car and driver when your roster is ready. SafarSync keeps the advance receipt, duty slip and final invoice with the booking, so the office can check what the passenger still owes.",
+ '''<h2 id="what">One outstation booking from Jaipur to Udaipur</h2>
+<p>In this example, a passenger requests a 7 am pickup on WhatsApp and pays a ₹2,000 advance. The passenger wants an Innova, but neither one in the fleet is free. Select a step to explore the booking screens.</p>''' +
+ booking_walkthrough() +
+ '''<h2 id="allot">What if the passenger needs the original car type?</h2>
+<p>Keep the requested category and check with a transporter. On the duty slip choose <strong>Given to Agent/Vendor</strong>, enter the supplier’s car number, driver and mobile, then save. See the <a href="/help/assign-car-driver/">assignment steps</a> and how to <a href="/fleet-management-software-taxi-operators/">manage owned and attached taxis</a>.</p>
+<h2 id="after">Where does the ₹2,000 advance go?</h2>
+<p>Check the signed <a href="/digital-duty-slip-software/">duty slip</a> for distance, tolls and parking. Open <strong>Generate invoice</strong> on the booking and preview the bill. Check that the booking amount comes off once before sharing the invoice.</p>
+<div class="callout"><p><strong>Example balance</strong> · For a final bill of ₹11,329.50, the ₹2,000 already received leaves <strong>₹9,329.50 to collect</strong>. <a href="/help/make-invoice/">See the invoice preview and PDF steps</a>.</p></div>
+<h2 id="who">How do you handle other kinds of bookings?</h2>
+<ul><li><strong>Airport pickups.</strong> Confirm the terminal, meeting point and flight time before sending the driver. Customers can send the route through your <a href="/customer-booking-link/">booking link</a>.</li>
+<li><strong>Local packages.</strong> Compare the hours and kilometres on the <a href="/guides/duty-slip-format/#example">signed trip sheet</a> with the package you quoted.</li>
+<li><strong>Weddings and groups.</strong> Add several cars to <a href="/help/create-booking/">one booking</a>. Check each car’s duty slip separately before you share assignments.</li>
+<li><strong>Multi-day tours.</strong> Set both dates. Agree on return distance, minimum kilometres and night charges in a <a href="/tools/travel-quote-generator/">written taxi quote</a>.</li></ul>''',
+ [("Can I save a taxi booking without assigning a driver?", "Yes. Choose Assign later for the vehicle and driver, then create the booking. When the roster is ready, open the duty slip to assign both."),
+  ("Does SafarSync send me passengers?", "No. Your office takes bookings from your own customers or agents. SafarSync helps you assign cars, manage duties and bill those trips."),
   ("Does it work on a phone?", "Yes. The owner and office can use it on the web, Android and iPhone, and drivers use a separate driver app with a mobile number and PIN."),
   ("How much does it cost?", "Plans start from ₹200 a month, priced by the number of users, with no setup fee. A free demo call suggests the right plan for your fleet.")],
  "", "", "Taxi booking software"))
