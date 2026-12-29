@@ -21,6 +21,9 @@ FOCUS.update({
 
 
 def tailor_demo(html, path):
+    if path == "/book-demo/":
+        # Keep typed details and the selected topic when the sticky button is used.
+        return html.replace('href="/book-demo/"', 'href="#demo-form"')
     key = FOCUS.get(path)
     if not key:
         return html

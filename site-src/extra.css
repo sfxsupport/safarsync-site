@@ -82,3 +82,15 @@ header .ml-auto>a[href*="travel-manager"]{white-space:nowrap}
   #qt:before{content:"Travel quotation";font-size:20pt;font-weight:600}
   #qt .out{border:0;padding:0}
 }
+
+#demo-form{scroll-margin-top:5rem}
+#demo-form summary{cursor:pointer}
+#demo-form input,#demo-form textarea,#demo-form select{scroll-margin-block:5rem}
+@media(max-width:767px){
+  .art:has(#demo-form){padding-top:1rem}
+  .art:has(#demo-form) .tool{padding:.9rem;margin-top:1rem}
+  #demo-form .row:first-child>div:first-child label{margin-top:0}
+  #demo-form .row{gap:0}
+  #demo-form details{padding:.65rem .8rem}
+  #demo-btn{width:100%}
+}

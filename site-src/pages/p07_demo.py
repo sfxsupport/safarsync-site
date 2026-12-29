@@ -42,17 +42,17 @@ SCRIPT = r"""
 </script>"""
 BODY = """
 <h1>Book a free demo</h1>
-<div class="answer"><p>Tell us your name and WhatsApp number. We’ll usually reply within one working day to arrange a free 20-minute walkthrough. Choose a topic below or ask for a general tour.</p></div>
+<div class="answer"><p>Leave your name and WhatsApp number. We usually reply within one working day to arrange a free 20-minute walkthrough.</p></div>
 <div class="tool">
 <noscript><p>This form needs JavaScript. Please call +91-7611896026 or WhatsApp +91-9414849173 instead.</p></noscript>
-<form id="demo-form" novalidate hidden>
+<form id="demo-form" method="post" novalidate hidden>
 <div class="row"><div><label for="name">Your name</label><input id="name" name="name" autocomplete="name" required></div>
 <div><label for="phone">WhatsApp number</label><input id="phone" name="phone" type="tel" autocomplete="tel" placeholder="98290 12345" required></div></div>
 <label for="focusTopic">What would you like to see?</label>
 <select id="focusTopic" name="focusTopic"><option value="">A general walkthrough</option>""" + "".join(
     f'<option value="{key}">{label}</option>' for key, (label, _) in TOPICS.items()
 ) + """</select>
-<details><summary>Add business details or a question (optional)</summary>
+<details><summary>More details (optional)</summary>
 <div class="row"><div><label for="company">Company (optional)</label><input id="company" name="company" autocomplete="organization"></div>
 <div><label for="city">City (optional)</label><input id="city" name="city" autocomplete="address-level2"></div></div>
 <div class="row"><div><label for="business">What do you run?</label><select id="business" name="business"><option value="">Choose one</option><option>Taxi / cab operator</option><option>Travel agency or tour operator</option><option>Both</option><option>Something else</option></select></div>
