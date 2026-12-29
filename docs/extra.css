@@ -65,3 +65,20 @@ header .ml-auto>a[href*="travel-manager"]{white-space:nowrap}
 .art .next-step a:first-child:hover{background:#1f55d6}
 .art .tool summary{font-size:15px;list-style:revert}
 .tool button:disabled{opacity:.65;cursor:wait}
+.tool .out{overflow-wrap:anywhere}
+#ds input[id$="-sign"]{height:3.2rem}
+#ds output{font-weight:600}
+.paper-value{display:none}
+@media print{
+  body:has(#ds,#qt) #main{padding:0}
+  .art:has(#ds,#qt)>:not(h1,#ds,#qt),#qt>:not(#out){display:none!important}
+  .art:has(#ds,#qt) h1{font-size:20pt}
+  #ds .row{grid-template-columns:1fr 1fr}
+  #ds label{margin-top:8pt}
+  #ds input,.art:has(#qt)>h1{display:none}
+  #ds .row{break-inside:avoid}
+  #ds .paper-value{display:block;min-height:26pt;border:1px solid #abb1c0;border-radius:3pt;padding:4pt;font-size:11pt;overflow-wrap:anywhere}
+  #ds input[id$="-sign"]+.paper-value{min-height:42pt}
+  #qt:before{content:"Travel quotation";font-size:20pt;font-weight:600}
+  #qt .out{border:0;padding:0}
+}

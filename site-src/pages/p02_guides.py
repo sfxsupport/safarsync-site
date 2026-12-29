@@ -1,14 +1,14 @@
 D = "https://safarsync.com"
 AU = "Abhay Nama"
-def art(path, title, desc, headline, body, faq=None, date="2026-12-04"):
+def art(path, title, desc, headline, body, faq=None, date="2026-12-04", updated=None):
     ld = [{"@type": "Article", "@id": D + path + "#article", "headline": headline, "description": desc, "url": D + path,
-           "datePublished": date, "dateModified": date, "inLanguage": "en-IN",
+           "datePublished": date, "dateModified": updated or date, "inLanguage": "en-IN",
            "author": {"@type": "Person", "name": AU, "url": "https://sfxsupport.com/about/"},
            "publisher": {"@id": D + "/#organization"}, "mainEntityOfPage": D + path}]
     if faq:
         ld.append({"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faq]})
     return {"path": path, "title": title, "description": desc, "author": AU, "og_type": "article",
-            "crumbs": [("Home", "/"), ("Guides", "/guides/")], "crumb_name": headline, "ld": ld, "lastmod": date, "body": body}
+            "crumbs": [("Home", "/"), ("Guides", "/guides/")], "crumb_name": headline, "ld": ld, "lastmod": updated or date, "body": body}
 
 CTA = '<div class="cta"><h2>Want this handled for you?</h2><p>SafarSync does this inside your bookings, duty slips and khata. See it on your own trips in a free 20-minute demo.</p><a class="btn btn-lg" href="/book-demo/">Book a free demo</a></div>'
 def faq_html(f): return "<h2>Questions</h2>" + "".join(f"<details><summary>{q}</summary><p>{a}</p></details>" for q, a in f)
@@ -41,11 +41,22 @@ art("/guides/", "Guides for Taxi and Travel Agency Owners | SafarSync",
 <a href="/tools/duty-slip-template/"><b>Printable duty slip</b><span>Print a blank duty slip or fill it on screen first.</span></a>
 </div>""", None),
 
-art("/guides/duty-slip-format/", "Duty Slip Format for Taxi and Travel Offices | SafarSync",
-    "What a duty slip is, the fields it needs, how to fill one step by step, and a printable duty slip template.", "Duty slip format: what to write and how to fill it",
-    """<h1>Duty slip format: what to write and how to fill it</h1>
-<p class="byline">By Abhay Nama · SafarSync · Updated 4 December 2026</p>
-<div class="answer"><p>A duty slip is the signed record of one duty: who travelled, which vehicle and driver, opening and closing km and time, and the route. A good one has about a dozen fields and the passenger's signature, because the slip is what you bill from.</p></div>
+art("/guides/duty-slip-format/", "Taxi Duty Slip Format with Filled Example and Free PDF | SafarSync",
+    "See a filled taxi duty slip example with opening and closing km, times, expenses and signatures. Fill a free trip sheet online and print or save it as a PDF.", "Taxi duty slip format with a filled example",
+    """<h1>Taxi duty slip format with a filled example</h1>
+<p class="byline">By Abhay Nama · SafarSync · Updated 29 December 2026</p>
+<div class="answer"><p>A taxi duty slip records who travelled, the car and driver, pickup and drop times, odometer readings and extra charges. The passenger and driver sign it at the end of the trip. The office uses it to check the bill.</p></div>
+<div class="next-step"><a href="/tools/duty-slip-template/">Fill or print a free duty slip</a><a href="/digital-duty-slip-software/">See digital duty slips</a></div>
+<h2 id="example">Filled example for a local taxi duty</h2>
+<p>Suppose a customer books a local package covering 8 hours and 80 km. These sample readings show what the office needs before billing.</p>
+<table><thead><tr><th scope="col">Trip sheet field</th><th scope="col">Example entry</th></tr></thead>
+<tbody><tr><td>Slip and date</td><td>DS-014 · 12 June</td></tr>
+<tr><td>Duty</td><td>Hotel to client office and back by sedan</td></tr>
+<tr><td>Start</td><td>9 am · 24,310 km</td></tr>
+<tr><td>Finish</td><td>5 pm · 24,396 km</td></tr>
+<tr><td>Distance and time</td><td>86 km in 8 hours</td></tr>
+<tr><td>Extras</td><td>Parking receipt attached</td></tr></tbody></table>
+<p>The car travelled 6 km beyond the package. Check the <a href="/guides/travel-quote-template/">agreed quote</a> for the extra kilometre rate and whether parking was included. Add the passenger, vehicle and driver details, then have both parties check and sign the slip.</p>
 
 <h2 id="fields">What fields should a duty slip have?</h2>
 <p>These fields cover what most offices need to bill a duty without a dispute.</p>
@@ -81,11 +92,11 @@ art("/guides/duty-slip-format/", "Duty Slip Format for Taxi and Travel Offices |
 </ul>
 
 <h2 id="print">Where can you get a printable duty slip?</h2>
-<p>Use the free <a href="/tools/duty-slip-template/">printable duty slip</a>. Fill the top on screen if you like, then print it. Nothing you type leaves your browser.</p>
+<p>Use the free <a href="/tools/duty-slip-template/">printable duty slip</a>. Enter the readings to calculate distance, then print or choose Save as PDF in the print dialog. Leave the fields empty for a blank copy.</p>
 
 <h2 id="digital">How does SafarSync handle duty slips?</h2>
-<p>One booking creates its duty slip automatically. The driver's phone adds the km, toll, fuel and the passenger's signature, with photos, and the invoice completes the slip by itself. If a driver uses a paper slip, the office can <a href="/help/complete-duty-office/">finish the duty in the office</a> from the paper. See <a href="/features/#duty">duty slips in the product</a>.</p>
-""" + faq_html(F1) + CTA, F1),
+<p>One booking creates its duty slip automatically. The driver's phone adds the km, toll, fuel and the passenger's signature, with photos, and the invoice completes the slip by itself. If a driver uses a paper slip, the office can <a href="/help/complete-duty-office/">finish the duty in the office</a> from the paper. See how the <a href="/driver-app/">driver app</a> records a trip.</p>
+""" + faq_html(F1) + CTA, F1, updated="2026-12-29"),
 
 art("/guides/agent-vendor-khata/", "Agent and Vendor Khata for Travel Offices | SafarSync",
     "How khata (the running ledger) works for taxi and travel agencies, how to reconcile agent and vendor balances every month, and common mistakes.", "Agent and vendor khata: how it works and how to reconcile it",
@@ -126,12 +137,13 @@ art("/guides/agent-vendor-khata/", "Agent and Vendor Khata for Travel Offices | 
 <p>Each agent's and transporter's khata updates by itself from invoices and payments, and payments clear the oldest bills first. You can send a khata statement as PDF or Excel. See <a href="/help/record-payment/">how to see who owes you and record a payment</a> and <a href="/features/#money">GST, khata and reports</a>.</p>
 """ + faq_html(F2) + CTA, F2),
 
-art("/guides/travel-quote-template/", "Travel Quote Template for Taxi and Tour Operators | SafarSync",
+art("/guides/travel-quote-template/", "Taxi and Tour Quotation Format for WhatsApp | SafarSync",
     "What a travel or taxi quote must include, with a copy-ready WhatsApp quote template and a free quote generator.", "Travel quote template: what to include and what to send",
     """<h1>Travel quote template: what to include and what to send</h1>
-<p class="byline">By Abhay Nama · SafarSync · Updated 4 December 2026</p>
+<p class="byline">By Abhay Nama · SafarSync · Updated 29 December 2026</p>
 <div class="answer"><p>A travel quote should state the route and dates, the vehicle, the price, what the price covers and does not, the payment terms and how long the quote is valid. Putting extras such as toll, parking and night halt in writing before the trip prevents most price arguments.</p></div>
 
+<div class="next-step"><a href="/tools/travel-quote-generator/">Make a free travel quote</a><a href="#template">Jump to WhatsApp text</a></div>
 <h2 id="include">What should a travel quote include?</h2>
 <ul>
 <li><strong>Route and dates:</strong> pickup, stops, drop and the number of days.</li>
@@ -152,8 +164,8 @@ art("/guides/travel-quote-template/", "Travel Quote Template for Taxi and Tour O
 <p>That depends on how you are registered and on the service you supply, so check the current rule on the <a href="https://www.gst.gov.in/" rel="noopener">official GST portal</a> or with your chartered accountant. Whatever tax line your invoice will carry, show it on the quote, so the customer is not surprised later.</p>
 
 <h2 id="after">What happens after the customer says yes?</h2>
-<p>Convert the quote into a booking so the car, driver, advance and duty slip are tracked. In SafarSync, <a href="/help/create-booking/">one form creates the booking, its duty slip and the receipt</a>.</p>
-""" + faq_html(F3) + CTA, F3),
+<p>For a direct customer, <a href="/taxi-booking-software/">record the cab booking and advance</a>. If an agent is paying, <a href="/travel-agency-software/">book against the agent’s account</a> and keep the traveller as the passenger. In SafarSync, <a href="/help/create-booking/">one form creates the booking, its duty slip and the receipt</a>.</p>
+""" + faq_html(F3) + CTA, F3, updated="2026-12-29"),
 
 art("/guides/how-to-choose-taxi-travel-software/", "How to Choose Taxi and Travel Agency Software | SafarSync",
     "A practical checklist for choosing taxi and travel agency software in India: features, driver app, GST, data ownership, support and questions to ask any vendor.", "How to choose taxi and travel agency software",

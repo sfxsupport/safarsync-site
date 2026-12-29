@@ -27,27 +27,28 @@
  </div>
 </header>
 <main id="main" class="pb-20 md:pb-0"><article class="art"><p class="crumbs"><a href="/">Home</a> / <a href="/guides/">Guides</a> / Travel quote generator</p>
-<h1>Free travel quote generator</h1>
-<p class="byline">SafarSync · Free tool · Runs in your browser, nothing is saved or sent</p>
+<h1>Free taxi and tour quote generator</h1>
+<p class="byline">SafarSync · Free tool · Calculate in your browser, then choose how to share</p>
 <div class="answer"><p>Fill in the trip and the rate and this tool writes a clear quote you can copy, print or send on WhatsApp. It adds up km, allowances and tax for you. You choose every number, including the tax percentage.</p></div>
 <div class="tool" id="qt">
 <div class="row"><div><label for="cust">Customer name</label><input id="cust" placeholder="Meera Sharma"></div><div><label for="dates">Dates</label><input id="dates" placeholder="12 Jan to 14 Jan"></div></div>
 <div class="row"><div><label for="from">From</label><input id="from" placeholder="Jaipur"></div><div><label for="to">To</label><input id="to" placeholder="Udaipur"></div></div>
-<div class="row"><div><label for="veh">Vehicle</label><input id="veh" placeholder="Innova Crysta, 6 seats"></div><div><label for="days">Days</label><input id="days" type="number" min="1" value="1"></div></div>
-<div class="row"><div><label for="km">Total km</label><input id="km" type="number" min="0" value="0"></div><div><label for="rate">Rate per km (₹)</label><input id="rate" type="number" min="0" value="0"></div></div>
-<div class="row"><div><label for="minkm">Minimum km per day</label><input id="minkm" type="number" min="0" value="0"></div><div><label for="fixed">Fixed charge (₹, optional)</label><input id="fixed" type="number" min="0" value="0"></div></div>
-<div class="row"><div><label for="allow">Driver allowance per day (₹)</label><input id="allow" type="number" min="0" value="0"></div><div><label for="night">Night halt total (₹)</label><input id="night" type="number" min="0" value="0"></div></div>
-<div class="row"><div><label for="tax">Tax percentage that applies to you (%)</label><input id="tax" type="number" min="0" step="0.5" value="0"></div><div><label for="extra">Extra km rate (₹/km, optional)</label><input id="extra" type="number" min="0" value="0"></div></div>
-<div class="row"><div><label for="adv">Advance to confirm (₹, optional)</label><input id="adv" type="number" min="0" value="0"></div><div><label for="valid">Valid till</label><input id="valid" placeholder="10 Jan"></div></div>
+<div class="row"><div><label for="veh">Vehicle</label><input id="veh" placeholder="Innova Crysta, 6 seats"></div><div><label for="days">Days</label><input id="days" required type="number" min="1" value="1"></div></div>
+<div class="row"><div><label for="km">Total km</label><input id="km" type="number" min="0" step="0.01" value="0"></div><div><label for="rate">Rate per km (₹)</label><input id="rate" type="number" min="0" step="0.01" value="0"></div></div>
+<div class="row"><div><label for="minkm">Minimum km per day</label><input id="minkm" type="number" min="0" step="0.01" value="0"></div><div><label for="fixed">Fixed charge (₹, optional)</label><input id="fixed" type="number" min="0" step="0.01" value="0"></div></div>
+<div class="row"><div><label for="allow">Driver allowance per day (₹)</label><input id="allow" type="number" min="0" step="0.01" value="0"></div><div><label for="night">Night halt total (₹)</label><input id="night" type="number" min="0" step="0.01" value="0"></div></div>
+<div class="row"><div><label for="tax">Tax percentage that applies to you (%)</label><input id="tax" type="number" min="0" step="0.01" value="0"></div><div><label for="extra">Extra km rate (₹/km, optional)</label><input id="extra" type="number" min="0" step="0.01" value="0"></div></div>
+<div class="row"><div><label for="adv">Advance to confirm (₹, optional)</label><input id="adv" type="number" min="0" step="0.01" value="0"></div><div><label for="valid">Valid till</label><input id="valid" placeholder="10 Jan"></div></div>
 <label for="excl">Not included</label><input id="excl" placeholder="toll, parking and state entry tax as per actuals">
 <label for="who">Your name and company (optional)</label><input id="who" placeholder="Raju, Khem Ji Travels">
 <div class="out" id="out" aria-live="polite"></div>
-<div class="btns"><button id="copy">Copy quote</button><button id="wa" class="alt">Send on WhatsApp</button><button id="pr" class="alt">Print</button></div>
+<div class="btns"><button id="copy">Copy quote</button><button id="wa" class="alt">Send on WhatsApp</button><button id="pr" class="alt">Print or save PDF</button></div>
+<p role="status" id="copyStatus"></p>
 </div>
 <div class="callout"><p>Tax depends on how you are registered and the service you supply. Set the tax percentage from the current rule on the <a href="https://www.gst.gov.in/" rel="noopener">official GST portal</a> or from your accountant. Leave it at 0 to show no tax line.</p></div>
 <h2>How to write a good quote</h2>
 <p>Read the <a href="/guides/travel-quote-template/">travel quote template guide</a> for what every quote should say, and how to avoid price arguments about toll, parking and extra km.</p>
-<div class="cta"><h2>Turn quotes into bookings in one tap</h2><p>In SafarSync a quote becomes a booking, a duty slip and a receipt, and the invoice follows from the trip.</p><a class="btn btn-lg" href="/book-demo/?focus=agency" data-demo="agency">Book a free demo</a><p class="cta-contact">Prefer to talk? <a href="https://wa.me/919414849173?text=Hi%20SafarSync%2C%20I%20would%20like%20to%20know%20more." data-ct="whatsapp" rel="noopener">WhatsApp +91-9414849173</a> or <a href="tel:+917611896026" data-ct="call">call +91-7611896026</a>.</p></div>
+<div class="cta"><h2>Ready to book the trip?</h2><p>See how a travel agency records an advance, assigns a car and bills from the duty slip in SafarSync.</p><a class="btn btn-lg" href="/book-demo/?focus=agency" data-demo="agency">Book a free demo</a><p class="cta-contact">Prefer to talk? <a href="https://wa.me/919414849173?text=Hi%20SafarSync%2C%20I%20would%20like%20to%20know%20more." data-ct="whatsapp" rel="noopener">WhatsApp +91-9414849173</a> or <a href="tel:+917611896026" data-ct="call">call +91-7611896026</a>.</p></div>
 </article></main>
 <footer class="border-t border-ink-line bg-ink-soft">
  <div class="wrap grid gap-12 py-16 md:grid-cols-[1.5fr_1fr_1fr_1fr]">
@@ -65,6 +66,13 @@
  var $=function(i){return document.getElementById(i)};
  function inr(n){return '₹'+Number(n||0).toLocaleString('en-IN',{maximumFractionDigits:2})}
  function build(){
+  $('copyStatus').textContent='';
+  var invalid=document.querySelector('#qt input:invalid');
+  ['copy','wa','pr'].forEach(function(id){$(id).disabled=!!invalid});
+  if(invalid){
+   $('out').textContent='Check the value for '+invalid.labels[0].textContent+'.';
+   return;
+  }
   var km=+$('km').value||0, rate=+$('rate').value||0, days=+$('days').value||1, minkm=+$('minkm').value||0;
   var billkm=Math.max(km,minkm*days), base=billkm*rate+(+$('fixed').value||0);
   var allow=(+$('allow').value||0)*days, night=(+$('night').value||0);
@@ -73,7 +81,10 @@
   L.push('Quote for '+($('cust').value||'[Customer]'));
   L.push('Trip: '+($('from').value||'[From]')+' to '+($('to').value||'[To]')+($('dates').value?', '+$('dates').value:''));
   L.push('Vehicle: '+($('veh').value||'[Vehicle]')+', '+days+' day'+(days>1?'s':''));
-  L.push('Basis: '+billkm+' km at '+inr(rate)+'/km'+(+$('fixed').value?' + fixed '+inr($('fixed').value):''));
+  if(minkm && rate) L.push('Minimum: '+minkm+' km/day × '+days+' day'+(days>1?'s':'')+'. Estimated trip: '+km+' km.');
+  var fixed=+$('fixed').value;
+  if(rate || !fixed) L.push('Basis: '+billkm+' km at '+inr(rate)+'/km');
+  if(fixed) L.push('Fixed charge: '+inr(fixed));
   if(allow) L.push('Driver allowance: '+inr(allow));
   if(night) L.push('Night halt: '+inr(night));
   if(taxp) L.push('Tax ('+taxp+'%): '+inr(tax));
@@ -86,9 +97,22 @@
   $('out').textContent=L.join('\n');
  }
  document.querySelectorAll('#qt input,#qt textarea').forEach(function(e){e.addEventListener('input',build)});
- $('copy').onclick=function(){navigator.clipboard.writeText($('out').textContent);this.textContent='Copied'; var b=this; setTimeout(function(){b.textContent='Copy quote'},1500)};
- $('wa').onclick=function(){window.open('https://wa.me/?text='+encodeURIComponent($('out').textContent),'_blank','noopener')};
- $('pr').onclick=function(){window.print()};
+ function track(action){
+  if(typeof gtag==='function') gtag('event','tool_action',{tool:'travel_quote',action:action});
+ }
+ $('copy').onclick=async function(){
+  try{
+   await navigator.clipboard.writeText($('out').textContent);
+   $('copyStatus').textContent='Quote copied.';
+   track('copy');
+  }catch(e){
+   var r=document.createRange();r.selectNodeContents($('out'));
+   var sel=window.getSelection();sel.removeAllRanges();sel.addRange(r);
+   $('copyStatus').textContent='Quote selected. Use Copy on your device.';
+  }
+ };
+ $('wa').onclick=function(){track('open_whatsapp');window.open('https://wa.me/?text='+encodeURIComponent($('out').textContent),'_blank','noopener')};
+ $('pr').onclick=function(){track('open_print');window.print()};
  build();
 })();
 </script><script>
