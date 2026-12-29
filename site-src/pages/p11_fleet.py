@@ -28,8 +28,8 @@ def page(path, title, description, crumb, body):
     }
 
 
-CTA = '''<div class="cta"><h2>See it with your own vehicles and trips</h2>
-<p>Bring one real booking and one vehicle record to a free 20-minute demo. We will show the fleet, allotment and reminders together.</p>
+CTA = '''<div class="cta"><h2>Walk through a sample fleet</h2>
+<p>See how to add a vehicle, find an available driver and check upcoming renewals in a free 20-minute demo. You can leave your customer and vehicle records at the office.</p>
 <a class="btn btn-lg" href="/book-demo/">Book a free demo</a></div>'''
 
 
@@ -40,50 +40,47 @@ PAGES = [
         "Manage owned and attached taxis, driver allotment, availability, duty slips and vehicle papers in one office. See how SafarSync runs a trip.",
         "Taxi fleet management",
         '''<h1>Taxi fleet management software for owned and attached vehicles</h1>
-<div class="answer"><p>SafarSync keeps an Indian taxi operator's vehicles, drivers, bookings and duty slips in one workflow. Add owned or attached cars, check which are free for a trip, assign a driver, and carry the completed duty into billing. It is office software for booked trips, not a GPS telematics device or an Ola-style rider marketplace.</p></div>
-<h2 id="problem">The problem: one car, three places to check</h2>
-<p>Suppose an airport pickup arrives while an attached Innova is on an outstation duty. The office needs the right car category, an available driver and the attached operator's details before it can confirm anything. A car register, WhatsApp chat and separate invoice sheet make that decision slow and easy to get wrong.</p>
-<h2 id="workflow">How the fleet workflow works</h2>
+<div class="answer"><p>Check which cars and drivers are free for a booking, assign a duty and review the signed slip before billing. SafarSync lets your office manage its own taxis and cars supplied by other operators.</p></div>
+<h2 id="problem">An airport pickup overlaps an outstation trip</h2>
+<p>Suppose an airport pickup needs a sedan while your usual car is on an outstation duty. Open the booking’s duty slip and choose <strong>Assign vehicle</strong>. A green dot marks a free car. Check the driver separately, since a driver can be on leave even when the car is free.</p>
+<p>If a transporter covers the pickup, choose <strong>Given to Agent/Vendor</strong> and enter the car number, driver and mobile. Save the assignment before sharing details with the passenger. See the <a href="/help/assign-car-driver/">assignment screens</a>.</p>
+<h2 id="workflow">From fleet register to invoice</h2>
 <ol><li><strong>Add the vehicle.</strong> Record its registration, category and whether it is owned or attached to a vendor. Keep its document expiry dates on the vehicle record.</li>
 <li><strong>Take the booking.</strong> Enter the passenger, route, time and car category. See the available cars and drivers before assigning one.</li>
 <li><strong>Run the duty.</strong> The driver sees their assigned trip and can record odometer readings, tolls and receipts in the <a href="/driver-app/">driver app</a>.</li>
-<li><strong>Close the loop.</strong> Review the <a href="/digital-duty-slip-software/">duty slip</a>, make the <a href="/gst-invoicing-taxi-travel/">invoice</a> and track the payment or vendor <a href="/agent-vendor-driver-khata/">khata</a>.</li></ol>
+<li><strong>Check the bill.</strong> Review the <a href="/digital-duty-slip-software/">duty slip</a>, make the <a href="/gst-invoicing-taxi-travel/">invoice</a> and track the payment or vendor <a href="/agent-vendor-driver-khata/">khata</a>.</li></ol>
 <figure><img src="/img/app/fleet.png" alt="SafarSync fleet screen listing vehicles for a taxi office" width="2049" height="1230" loading="lazy"><figcaption>Vehicle records sit beside bookings and duties in the same office.</figcaption></figure>
 <h2 id="owned-attached">Owned cars and attached vehicles</h2>
 <p>You can record an attached car against its supplying vendor rather than mixing it with your owned fleet. That distinction matters when you allot a duty and later reconcile what the vendor is owed. For an event needing several cars, <a href="/taxi-booking-software/">one booking can cover multiple vehicles</a>.</p>
 <h2 id="documents">Vehicle papers in the fleet record</h2>
-<p>Record RC, insurance, permit, All India Permit, fitness, PUC and road-tax dates. SafarSync shows upcoming expiry reminders in the office. Read the <a href="/vehicle-document-expiry-reminders/">document reminder workflow</a> before relying on alerts: the dates must first be entered and kept current by your team.</p>
+<p>Record RC, insurance, permit, fitness and PUC dates. SafarSync shows upcoming expiry reminders in the office. Read the <a href="/vehicle-document-expiry-reminders/">document reminder workflow</a> before relying on alerts: the dates must first be entered and kept current by your team.</p>
 <h2 id="fit">Who should use it?</h2>
-<p>It fits taxi and travel offices running pre-booked local, airport, outstation and event duties across owned and attached vehicles. If you need live GPS hardware tracking, automatic employee route optimisation or a public on-demand rider marketplace, ask about that separately; this page does not claim those features.</p>
+<p>It fits taxi and travel offices running pre-booked local, airport, outstation and event duties across owned and attached vehicles. The office checks scheduled duties and trip records here. Ask about any separate GPS hardware requirements during the demo.</p>
 <p>To see the actual screens first, <a href="/demo/">watch the product demo</a> or follow <a href="/help/add-vehicle/">how to add a vehicle</a>.</p>
 <h2>Common questions</h2>
 <details><summary>Can I manage cars supplied by other operators?</summary><p>Yes. Mark a vehicle as attached and link it to the supplying vendor, then manage its duties alongside your owned cars.</p></details>
 <details><summary>Does this include a driver app?</summary><p>Yes. Drivers can work through assigned duties on their phone without seeing your fares or khata. See the <a href="/driver-app/">driver app page</a>.</p></details>
-<details><summary>Is live GPS hardware tracking included?</summary><p>No such feature is claimed here. The workflow covers vehicle records, availability, duty slips and billing; check your GPS requirement on the demo call.</p></details>''' + CTA,
+<details><summary>How can I check vehicle availability before assigning a driver?</summary><p>Open the duty slip and choose Assign vehicle. Check the free and booked cars, then check driver availability for that trip.</p></details>''' + CTA,
     ),
     page(
         "/vehicle-document-expiry-reminders/",
         "Vehicle Document Expiry Reminders for Taxi Fleets | SafarSync",
-        "Track taxi RC, insurance, permit, fitness, PUC, road tax and driver licence dates. SafarSync shows office reminders before expiry.",
+        "Track RC, insurance, permit, fitness, PUC and driver licence expiry dates for your taxi fleet. See where to enter each date and how to update it after renewal.",
         "Vehicle document reminders",
         '''<h1>Vehicle document expiry reminders for taxi fleets</h1>
-<div class="answer"><p>Enter each vehicle's document dates once in SafarSync and the office reminder bell flags upcoming expiries. It covers RC, insurance, permits, fitness, PUC and road tax, plus driver licence dates. Reminders appear 30, 15, 10, 5 and 1 days before a saved expiry date. Your team still needs to enter and update the dates; SafarSync does not claim to fetch them automatically from VAHAN.</p></div>
-<h2 id="problem">The problem: a busy fleet can miss one paper</h2>
-<p>With five owned cars and ten attached cars, the insurance, PUC and permit dates rarely fall on the same day. A spreadsheet tells you what you typed, but only if somebody opens and checks it. A vehicle record connected to the booking office makes the next renewal visible while the team is already working.</p>
-<h2 id="tracked">Which dates can the office track?</h2>
-<ul><li><strong>Vehicle:</strong> RC, insurance, permit, All India Permit, AITP authorisation, fitness, PUC and state road tax.</li>
-<li><strong>Driver:</strong> driving licence expiry.</li></ul>
-<p>Keep the relevant dates on each vehicle or employee record. The reminder names the vehicle or driver, document and expiry date, with a link back to the record. This is an operational checklist; it does not determine which permits or legal requirements apply to your route.</p>
-<h2 id="steps">From paper to reminder</h2>
-<ol><li>Open the vehicle and enter the dates shown on its current papers. For an attached car, link the supplying vendor as well.</li>
-<li>Check the office reminder bell as part of the daily dispatch routine. It shows upcoming document renewals alongside booking and payment reminders.</li>
-<li>Renew the document with the relevant provider or authority. Then update the saved expiry date so future reminders use the new one.</li></ol>
-<p>For the screen and fields, follow the <a href="/help/add-vehicle/">add a vehicle guide</a>. For the broader vehicle and duty workflow, see <a href="/fleet-management-software-taxi-operators/">taxi fleet management</a>.</p>
-<h2 id="limits">What the reminder does and does not do</h2>
-<p>The current product calculates reminders from saved dates and shows them inside the office application. It does not verify document validity with a government database or guarantee renewal. Do not assume an SMS or WhatsApp alert is sent: the reminder described here is in the app. Your team remains responsible for checking the original documents and current rules.</p>
+<div class="answer"><p>Save the expiry dates for each taxi’s RC, insurance, permit, fitness certificate and PUC in SafarSync. Add the driver’s licence expiry to their employee record. Your office gets reminders before the recorded dates and can check upcoming vehicle renewals in the document expiry report.</p></div>
+<h2 id="tracked">Where to enter each expiry date</h2>
+<ol><li>Open <strong>Vehicles &amp; rates</strong> and select the car or <a href="/help/add-vehicle/">add a vehicle</a>. Match the registration number to its papers.</li>
+<li>Copy the expiry date from each current document into the matching field. Check the year before saving, especially if the document shows both issue and expiry dates.</li>
+<li>For a driver, open the <a href="/help/add-employee/">employee record</a> and enter the licence number and expiry date. A change of car does not change which employee holds the licence.</li></ol>
+<h2 id="steps">A renewal checklist for the dispatch desk</h2>
+<p>Start with the <a href="/features/#reports">vehicle document expiry report</a>. For each upcoming renewal, check who holds the current paper and who will follow up. For an attached taxi, confirm the renewal with the supplying operator.</p>
+<div class="callout"><p><strong>Example</strong> · An attached sedan’s insurance expires during a proposed outstation booking. Ask the vendor for updated proof before confirming the car. If it is still pending, <a href="/help/assign-car-driver/">check another car and driver</a> for the trip.</p></div>
+<h2 id="limits">What happens after renewal?</h2>
+<p>Check the replacement paper against the vehicle or driver, update the saved date and review the record again. A reminder depends on the date your team entered. Check the original document before dispatch and ask the relevant authority about route requirements.</p>
+<p>See how <a href="/fleet-management-software-taxi-operators/">fleet management for taxi operators</a> connects these records to assignments and duty slips.</p>
 <h2>Common questions</h2>
-<details><summary>When will a vehicle document appear in reminders?</summary><p>For a saved expiry date, the office reminder appears 30, 15, 10, 5 and 1 days before it expires.</p></details>
-<details><summary>Can I track an attached vehicle?</summary><p>Yes. Its record can identify the supplying vendor, so the office knows whom to contact for renewal.</p></details>
-<details><summary>Are driver licences included?</summary><p>Yes. Enter the expiry date on the driver's employee record and the office reminder will identify that driver.</p></details>''' + CTA,
+<details><summary>Can I use this for attached vehicles?</summary><p>Yes. Keep the supplier with the vehicle record so the office knows whom to contact.</p></details>
+<details><summary>Why is a renewed document still showing the old date?</summary><p>Check that you saved the new expiry against the correct registration number. For a driving licence, check the employee record instead.</p></details>''' + CTA,
     ),
 ]

@@ -183,7 +183,7 @@ def main():
         open(f, "w", encoding="utf-8").write(h)
         rel = "/" + os.path.relpath(os.path.dirname(f), OUT).replace(".", "") + "/"
         rel = "/" if rel == "//" else rel.replace("//", "/")
-        urls.append((rel, TODAY, "1.0" if rel == "/" else "0.8"))
+        urls.append((rel, "2026-12-29" if rel == "/" else TODAY, "1.0" if rel == "/" else "0.8"))
     body_open, foot = parts()
     for p in load_pages():
         write(p["path"], page_html(p, body_open, foot))

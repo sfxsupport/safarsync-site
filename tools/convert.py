@@ -57,7 +57,23 @@ def time_section(html):
 def process(html, name):
     html = re.sub(r'(href|src)="([^"]*)"', lambda m: f'{m.group(1)}="{fix_link(m.group(2))}"', html)
     html = re.sub(r'(srcset|data-zoom|data-src)="([^"]*)"', lambda m: f'{m.group(1)}="{fix_link(m.group(2))}"', html)
-    if name == 'index': html = time_section(html)
+    if name == 'index':
+        html = time_section(html)
+        # Give operators a direct path from the audience strip to the relevant workflow.
+        start = html.index('Made for every kind of travel business')
+        end = html.index('</section>', start)
+        links = [
+            ('Taxi booking software', '/taxi-booking-software/'),
+            ('Travel agency software', '/travel-agency-software/'),
+            ('Taxi fleet management', '/fleet-management-software-taxi-operators/'),
+            ('Digital duty slips', '/digital-duty-slip-software/'),
+            ('Customer booking link', '/customer-booking-link/'),
+        ]
+        nav = ''.join(f'<a class="py-2 text-brand-600 hover:underline" href="{url}">{label}</a>'
+                      for label, url in links)
+        html = (html[:start] + 'Explore SafarSync by task</p>\n'
+                '<nav aria-label="Office workflows" class="flex flex-wrap justify-center gap-x-8 gap-y-1 text-[15px] font-semibold">'
+                + nav + '</nav></div>' + html[end:])
     html = re.sub(r'href="https://travel-manager\.sfxsupport\.com/welcome#demo"( rel="noopener")?', 'href="/book-demo/"', html)
     html = rebrand_text(html)
     page = newpath(name)
