@@ -68,7 +68,7 @@ def fix_ld(html):
     return re.sub(r'(<script type="application/ld\+json"[^>]*>)(.*?)</script>', repl, html, flags=re.S)
 
 
-MONEY = [("/taxi-booking-software/", "Taxi booking software"), ("/travel-agency-software/", "Travel agency software"), ("/digital-duty-slip-software/", "Digital duty slips"),
+MONEY = [("/taxi-booking-software/", "Taxi booking software"), ("/travel-agency-software/", "Travel agency software"), ("/fleet-management-software-taxi-operators/", "Taxi fleet management"), ("/vehicle-document-expiry-reminders/", "Vehicle document reminders"), ("/digital-duty-slip-software/", "Digital duty slips"),
          ("/driver-app/", "Driver app"), ("/agent-vendor-driver-khata/", "Agent and vendor khata"), ("/customer-booking-link/", "Customer booking link"), ("/gst-invoicing-taxi-travel/", "GST invoicing")]
 NAV_ADD = {
     '<li><a href="/features/#money" class="hover:text-ink">GST, khata & reports</a></li></ul>':
