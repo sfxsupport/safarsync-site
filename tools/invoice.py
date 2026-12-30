@@ -16,18 +16,18 @@ def render(target, app=False, app_url=''):
     for name in ('road.svg','invoice.js','invoice.css','library.js','library.css','dm-sans.woff2','FONT-LICENSE'):
         shutil.copyfile(SOURCE / name, target / name)
     # Until a public Invoice app has launched, keep trial requests manual.
-    # Never use the full Travel Manager login for a ₹49 account.
+    # Never use the full Travel Manager login for a ₹499 account.
     account = app or bool(app_url)
     base = '' if app else app_url.rstrip('/')
     if base and base not in ('https://app.safarsync.com', 'https://invoice.safarsync.com'):
         raise ValueError('Expected the dedicated SafarSync Invoice app origin.')
-    message = quote('Hi SafarSync, I would like a 7-day trial of SafarSync Invoice (₹49/month).')
+    message = quote('Hi SafarSync, I would like a 7-day trial of SafarSync Invoice (₹499/month).')
     trial = base+'/register' if account else 'https://wa.me/919414849173?text='+message
     data = {
         'discover':library.cards(['templates','tools','help']),
         'mode': 'workspace' if app else 'marketing',
         'trial':html.escape(trial,quote=True),
-        'account': '<a href="'+base+'/sign-in">Sign in</a>' if account else '<a href="/invoice/pricing/">₹49/mo</a>',
+        'account': '<a href="'+base+'/sign-in">Sign in</a>' if account else '<a href="/invoice/pricing/">₹499/mo</a>',
         'trial_label': 'Request free trial' if account else 'Trial via WhatsApp',
         'button':'Free trial' if account else 'Request trial',
         'logo':'/assets/travel-192.png' if app else '/img/travel-manager-logo.png',

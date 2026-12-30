@@ -71,7 +71,7 @@ GUIDES = {
         'If sharing is missing, ask the agency administrator to check your role and whether sharing is enabled for the workspace.', 'payment-reminder'),
     'renewal': ('Renew by UPI','Submit a monthly renewal and see what to check while approval is pending.',
         [('Open Subscription','Sign in as the agency administrator and check your access deadline. If the receiver is unavailable, contact support before paying.'),
-         ('Submit the bank reference','Check the receiver shown in the workspace. After paying ₹49, enter the 12-digit UPI reference and payment date. You may attach a cropped receipt.'),
+         ('Submit the bank reference','Check the receiver shown in the workspace. After paying ₹499, enter the 12-digit UPI reference and payment date. You may attach a cropped receipt.'),
          ('Check the result','A pending submission is awaiting a bank-credit check. If rejected, read the reason and correct the reference. Once approved, one calendar month is added to your remaining access or starts at approval if expired.')],
         'A pending reference does not require a second payment. Never send a UPI PIN or an OTP to support.', 'pricing'),
     'android': ('Install on Android','Keep the Invoice workspace on your home screen and check what to do if it will not open.',
@@ -85,7 +85,7 @@ GROUPS = {
     'tools':('Free travel billing tools','Check a fare, split a group bill or draft a payment reminder. Try the tools without creating an account.',TOOLS,'calculator'),
     'help':('Invoice help centre','Follow step-by-step guides for your first invoice, agency branding, Android setup, sharing and renewals.',GUIDES,'guide'),
 }
-PRICE=('Pricing','Start with seven free days after approval. Pay ₹49 per agency each month by manual UPI to keep creating invoices.')
+PRICE=('Pricing','Start with seven free days after approval. Pay ₹499 per agency each month by manual UPI to keep creating invoices.')
 PAGES = {**{k:v[:2] for k,v in GROUPS.items()},'pricing':PRICE,**SAMPLES,**TOOLS,**GUIDES}
 
 
@@ -152,7 +152,7 @@ def guide(slug):
 
 def pricing():
     return """<section class="cost"><div class="sheet">
-    <h2>SafarSync Invoice</h2><p><b>₹49</b> per month, per agency</p>
+    <h2>SafarSync Invoice</h2><p><b>₹499</b> per month, per agency</p>
     <ul><li>Seven free days from approval</li><li>Branded invoices and PDF downloads</li>
     <li>Advance and balance tracking</li><li>Manual UPI renewal with payment history</li></ul>
     <a class="primary" data-trial href="{{trial}}">{{trial_label}}<svg><use href="#arrow"/></svg></a></div>
@@ -177,7 +177,7 @@ def render_page(template,slug):
         note,next_page=PAGES[slug][-2:]
         body+=f'<aside class="notes"><div><h2>{"Good to know" if slug in GUIDES else "How to use this example"}</h2><p>{h(note)}</p></div>'+cards([next_page])+'</aside>'
     if slug!='pricing':
-        body+='''<div class="offer"><div><h2>SafarSync Invoice</h2><p>7 days free after approval, then ₹49/month.</p></div><a href="{{trial}}" data-trial class="primary">{{trial_label}}<svg><use href="#arrow"/></svg></a></div>'''
+        body+='''<div class="offer"><div><h2>SafarSync Invoice</h2><p>7 days free after approval, then ₹499/month.</p></div><a href="{{trial}}" data-trial class="primary">{{trial_label}}<svg><use href="#arrow"/></svg></a></div>'''
     head=template[:template.index('<main id="main">')]
     head=re.sub(r'<title>.*?</title>',f'<title>{h(title)} | SafarSync Invoice</title>',head)
     head=re.sub(r'(<meta (?:name="description"|property="og:description") content=")[^"]*"',lambda m:m[1]+h(desc)+'"',head)
